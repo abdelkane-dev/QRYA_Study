@@ -1,0 +1,179 @@
+La moyenne arithmétique
+La moyenne arithmétique est la somme des valeurs divisée par le nombre de valeurs. Elle résume une série statistique par un seul nombre. La moyenne est sensible aux valeurs extrêmes. Une valeur aberrante est une observation très éloignée des autres valeurs de la série. La moyenne pondérée est une moyenne où chaque valeur reçoit un poids différent. Le calcul de la moyenne demande seulement une addition et une division.
+
+La médiane et les quantiles
+La médiane est la valeur qui partage une série triée en deux moitiés de même effectif. La médiane résiste mieux aux valeurs extrêmes que la moyenne. Un quartile est une valeur qui découpe une série triée en quatre parts égales. L'écart interquartile est la différence entre le troisième et le premier quartile. Le diagramme en boîte représente la médiane, les quartiles et les valeurs aberrantes. Les quantiles servent à décrire la forme d'une distribution.
+
+La variance et l'écart-type
+La variance est la moyenne des carrés des écarts à la moyenne. L'écart-type est la racine carrée de la variance. L'écart-type mesure la dispersion des valeurs autour de la moyenne. Une série homogène possède un petit écart-type. Le coefficient de variation est le rapport entre l'écart-type et la moyenne. La dispersion décrit à quel point les données sont étalées.
+
+La corrélation
+La corrélation mesure la force du lien linéaire entre deux variables. Le coefficient de corrélation de Pearson est un nombre compris entre moins un et un. Une corrélation positive signifie que les deux variables augmentent ensemble. Une corrélation nulle signifie l'absence de lien linéaire. La corrélation ne prouve pas une relation de cause à effet. Le nuage de points permet de visualiser la relation entre deux variables.
+
+La régression linéaire
+La régression linéaire est une méthode qui modélise une variable par une combinaison linéaire d'autres variables. La variable cible est la grandeur que le modèle cherche à prédire. Les variables explicatives sont les grandeurs utilisées pour faire la prédiction. La méthode des moindres carrés consiste à minimiser la somme des carrés des erreurs. Le résidu est la différence entre la valeur observée et la valeur prédite. Le coefficient de détermination mesure la part de variance expliquée par le modèle.
+
+La classification supervisée
+La classification est une tâche qui consiste à attribuer une catégorie à chaque observation. L'apprentissage supervisé repose sur des exemples dont la réponse est connue. Une étiquette est la catégorie correcte associée à un exemple. La matrice de confusion est un tableau qui compare les classes prédites et les classes réelles. La précision est la proportion de prédictions positives qui sont correctes. Le rappel est la proportion de cas positifs que le modèle retrouve.
+
+Les réseaux de neurones
+Un neurone artificiel est une unité qui calcule une somme pondérée de ses entrées. La fonction d'activation est une fonction non linéaire appliquée à la sortie du neurone. Une couche est un ensemble de neurones qui reçoivent les mêmes entrées. Un réseau profond est un réseau qui empile de nombreuses couches. Les poids sont les paramètres que le réseau ajuste pendant l'apprentissage. La fonction GELU est une activation lisse utilisée dans les modèles de langage.
+
+La descente de gradient
+La descente de gradient est un algorithme qui ajuste les paramètres pour réduire la perte. La fonction de perte mesure l'écart entre les prédictions et les réponses attendues. Le gradient est le vecteur qui indique la direction de plus forte augmentation de la perte. Le taux d'apprentissage est le pas utilisé pour modifier les paramètres. La rétropropagation est la méthode qui calcule les gradients couche par couche. Un lot est un petit groupe d'exemples traités ensemble à chaque étape.
+
+La tokenisation
+La tokenisation est l'opération qui découpe un texte en unités appelées jetons. Un jeton est une unité de texte comme un mot, une partie de mot ou un caractère. Le vocabulaire est l'ensemble des jetons connus par le tokenizer. L'encodage transforme un texte en une suite d'identifiants entiers. Le décodage transforme une suite d'identifiants en texte lisible. L'algorithme BPE fusionne progressivement les paires de symboles les plus fréquentes.
+
+Les plongements lexicaux
+Un plongement est un vecteur de nombres réels qui représente un jeton. La couche de plongement est une table qui associe un vecteur à chaque identifiant. Les mots de sens proche obtiennent des vecteurs proches après l'entraînement. Le plongement de position est un vecteur qui indique la place du jeton dans la phrase. La dimension du plongement est le nombre de composantes de chaque vecteur. Le partage des poids consiste à utiliser la même matrice pour l'entrée et la sortie du modèle.
+
+Le mécanisme d'attention
+L'attention est un mécanisme qui permet à chaque jeton de regarder les autres jetons. Le score d'attention mesure la similarité entre une requête et une clé. La fonction softmax transforme des scores en poids positifs dont la somme vaut un. Le vecteur de contexte est la somme des valeurs pondérée par les poids d'attention. Le masque causal empêche un jeton de voir les jetons futurs. L'attention multi-têtes calcule plusieurs attentions en parallèle sur des sous-espaces différents.
+
+Le modèle Transformer
+Le Transformer est une architecture de réseau fondée sur le mécanisme d'attention. Un bloc Transformer contient une couche d'attention et un petit réseau à propagation avant. La normalisation de couche ramène les activations à une moyenne nulle et une variance unitaire. La connexion résiduelle ajoute l'entrée d'un bloc à sa sortie. Un modèle GPT est un décodeur qui prédit le jeton suivant à partir des jetons précédents. La perplexité mesure à quel point un modèle de langage est surpris par un texte.
+
+Les bases de données relationnelles
+Une base de données relationnelle est un ensemble de tables reliées entre elles. Une table est une structure composée de lignes et de colonnes. La clé primaire est une colonne qui identifie chaque ligne de façon unique. La clé étrangère est une colonne qui fait référence à la clé primaire d'une autre table. Le langage SQL sert à interroger et à modifier les données. Une jointure combine les lignes de plusieurs tables selon une condition.
+
+Les structures de données
+Une structure de données est une manière d'organiser des informations en mémoire. Un tableau est une suite d'éléments rangés à des positions numérotées. Une liste chaînée est une suite d'éléments reliés par des pointeurs. Une pile est une structure où le dernier élément ajouté sort le premier. Une file est une structure où le premier élément ajouté sort le premier. Un dictionnaire associe des clés à des valeurs.
+
+La cryptographie
+La cryptographie est la science qui protège les messages contre les lecteurs non autorisés. Le chiffrement transforme un message clair en message illisible. Une clé est une information secrète qui permet de chiffrer ou de déchiffrer. Le chiffrement symétrique utilise la même clé pour chiffrer et pour déchiffrer. Le chiffrement asymétrique repose sur une clé publique et une clé privée. Une fonction de hachage produit une empreinte de taille fixe à partir d'un message.
+
+Le système d'exploitation
+Le système d'exploitation est le logiciel qui gère le matériel d'un ordinateur. Un processus est un programme en cours d'exécution. La mémoire vive est une mémoire rapide qui perd son contenu à l'extinction. Le système de fichiers organise le stockage des fichiers sur le disque. Un pilote est un programme qui permet au système de communiquer avec un périphérique. L'ordonnanceur décide quel processus utilise le processeur à chaque instant.
+
+La programmation en Python
+Python est un langage de programmation interprété et facile à lire. Une variable est un nom qui désigne une valeur en mémoire. Une fonction est un bloc de code réutilisable qui reçoit des paramètres. Une liste est une collection ordonnée et modifiable d'éléments. Une exception est un événement qui signale une erreur pendant l'exécution. Une bibliothèque est un ensemble de modules prêts à l'emploi.
+
+La cellule
+La cellule est l'unité de base de tous les êtres vivants. La membrane plasmique est une enveloppe qui sépare la cellule de son milieu. Le noyau est l'organite qui contient le matériel génétique. Le cytoplasme est le milieu interne situé entre la membrane et le noyau. La mitochondrie est l'organite qui produit l'énergie de la cellule. Les bactéries sont des cellules sans noyau.
+
+L'ADN et les gènes
+L'ADN est une molécule qui porte l'information génétique. Un gène est une portion d'ADN qui code une protéine. Le génome est l'ensemble du matériel génétique d'un organisme. Une mutation est une modification de la séquence de l'ADN. Le chromosome est une structure formée d'ADN très compacté. La réplication est le processus qui copie l'ADN avant la division cellulaire.
+
+La photosynthèse
+La photosynthèse est le processus par lequel les plantes fabriquent de la matière organique à partir de la lumière. La chlorophylle est le pigment vert qui capte l'énergie lumineuse. Les feuilles absorbent le dioxyde de carbone de l'air. La photosynthèse produit du glucose et libère du dioxygène. Le chloroplaste est l'organite où se déroule la photosynthèse. Les plantes sont des producteurs qui forment la base des chaînes alimentaires.
+
+La respiration cellulaire
+La respiration cellulaire est le processus qui libère l'énergie contenue dans le glucose. Le dioxygène est le gaz consommé pendant la respiration. La respiration produit du dioxyde de carbone et de l'eau. L'ATP est la molécule qui stocke l'énergie utilisable par la cellule. La fermentation est une voie qui produit de l'énergie sans dioxygène. Les muscles consomment beaucoup d'énergie pendant l'effort.
+
+Le système immunitaire
+Le système immunitaire est l'ensemble des défenses de l'organisme contre les microbes. Un antigène est une molécule reconnue comme étrangère par l'organisme. Un anticorps est une protéine qui se fixe sur un antigène précis. Les globules blancs sont des cellules qui combattent les infections. Le vaccin est une préparation qui apprend au système immunitaire à reconnaître un microbe. La mémoire immunitaire permet une réponse plus rapide lors d'une seconde infection.
+
+L'écosystème
+Un écosystème est un ensemble formé par des êtres vivants et leur milieu. Le biotope est le milieu physique où vivent les êtres vivants. La biocénose est l'ensemble des êtres vivants d'un écosystème. Une chaîne alimentaire est une suite d'êtres vivants où chacun mange le précédent. Les décomposeurs sont des organismes qui transforment la matière morte en matière minérale. La biodiversité est la variété des espèces présentes dans un milieu.
+
+L'évolution des espèces
+L'évolution est la transformation des espèces au cours des générations. La sélection naturelle est le mécanisme qui favorise les individus les mieux adaptés à leur milieu. Une espèce est un groupe d'individus capables de se reproduire entre eux. Un fossile est un reste d'organisme conservé dans une roche. L'adaptation est un caractère qui augmente les chances de survie dans un milieu. La variation génétique fournit la matière première de l'évolution.
+
+L'atome
+L'atome est la plus petite partie d'un élément chimique. Le noyau atomique est la partie centrale de l'atome qui contient les protons et les neutrons. Un électron est une particule de charge négative qui se déplace autour du noyau. Le proton est une particule de charge positive située dans le noyau. Le numéro atomique est le nombre de protons d'un atome. Un ion est un atome qui a gagné ou perdu des électrons.
+
+Les réactions chimiques
+Une réaction chimique est une transformation où des réactifs donnent des produits. Les réactifs sont les espèces chimiques consommées pendant la réaction. Les produits sont les espèces chimiques formées par la réaction. L'équation chimique décrit une réaction avec des symboles et des coefficients. La conservation de la masse signifie que la masse totale ne change pas pendant la réaction. Un catalyseur est une substance qui accélère une réaction sans être consommée.
+
+L'énergie
+L'énergie est une grandeur qui mesure la capacité à produire un travail ou de la chaleur. Le joule est l'unité de l'énergie dans le système international. L'énergie cinétique est l'énergie liée au mouvement d'un objet. L'énergie potentielle est l'énergie liée à la position d'un objet. L'énergie solaire est une énergie renouvelable fournie par le rayonnement du Soleil. La conservation de l'énergie signifie que l'énergie se transforme sans disparaître.
+
+La force et le mouvement
+Une force est une action capable de modifier le mouvement d'un objet. Le newton est l'unité de la force. La vitesse est le rapport entre la distance parcourue et la durée du trajet. L'accélération mesure la variation de la vitesse au cours du temps. Le poids est la force exercée par la Terre sur un objet. Le principe d'inertie indique qu'un objet sans force garde un mouvement rectiligne uniforme.
+
+L'électricité
+Le courant électrique est un déplacement ordonné de charges électriques. La tension électrique se mesure en volts avec un voltmètre. L'intensité du courant se mesure en ampères avec un ampèremètre. Une résistance est un composant qui s'oppose au passage du courant. La loi d'Ohm relie la tension, l'intensité et la résistance. Un circuit en série est un circuit où les composants forment une seule boucle.
+
+La lumière
+La lumière est une onde électromagnétique qui se propage en ligne droite dans un milieu homogène. La vitesse de la lumière dans le vide vaut environ trois cent mille kilomètres par seconde. La réfraction est le changement de direction de la lumière quand elle change de milieu. Le spectre est l'ensemble des couleurs obtenues en décomposant la lumière blanche. Un prisme est un objet transparent qui décompose la lumière. La lentille convergente concentre les rayons lumineux en un point.
+
+Le cycle de l'eau
+Le cycle de l'eau est la circulation permanente de l'eau entre les océans, l'atmosphère et les continents. L'évaporation est le passage de l'eau de l'état liquide à l'état gazeux. La condensation est le passage de la vapeur d'eau à l'état liquide. Les précipitations sont l'eau qui tombe des nuages sous forme de pluie ou de grêle. Le ruissellement est l'écoulement de l'eau à la surface du sol. Une nappe phréatique est une réserve d'eau souterraine.
+
+Le climat sahélien
+Le Sahel est une bande de territoire située au sud du Sahara. Le climat sahélien est un climat chaud marqué par une longue saison sèche. La saison des pluies est la période de l'année où tombent la plupart des précipitations. La désertification est la dégradation des terres dans les zones sèches. L'harmattan est un vent sec et chargé de poussière qui souffle pendant la saison sèche. Les populations du Sahel pratiquent souvent l'agriculture et l'élevage.
+
+Le fleuve Niger
+Le Niger est un grand fleuve d'Afrique de l'Ouest. Le fleuve prend sa source dans les montagnes de Guinée. Le delta intérieur du Niger est une vaste zone inondable située au Mali. La crue est la montée saisonnière du niveau de l'eau. L'irrigation consiste à apporter de l'eau aux cultures de manière artificielle. Le fleuve sert à la pêche, au transport et à l'agriculture.
+
+L'offre et la demande
+Le marché est le lieu de rencontre entre l'offre et la demande. L'offre est la quantité d'un bien que les producteurs veulent vendre. La demande est la quantité d'un bien que les consommateurs veulent acheter. Le prix d'équilibre est le prix pour lequel l'offre égale la demande. Une pénurie est une situation où la demande dépasse l'offre. La concurrence pousse les entreprises à baisser leurs prix ou à innover.
+
+L'inflation
+L'inflation est la hausse générale et durable des prix. Le pouvoir d'achat est la quantité de biens qu'un revenu permet d'acheter. L'indice des prix mesure l'évolution du coût d'un panier de biens. La banque centrale est l'institution qui conduit la politique monétaire. Le taux d'intérêt est le prix de l'argent emprunté. La déflation est une baisse générale et durable des prix.
+
+La santé publique
+La santé publique est l'ensemble des actions qui protègent la santé d'une population. Une épidémie est la propagation rapide d'une maladie dans une population. La prévention regroupe les mesures qui évitent l'apparition des maladies. Le paludisme est une maladie transmise par la piqûre de certains moustiques. La vaccination est un moyen de prévention qui protège contre des maladies infectieuses. L'hygiène est l'ensemble des pratiques qui préservent la santé.
+
+La méthode scientifique
+La méthode scientifique est une démarche qui teste des idées par l'observation et l'expérience. Une hypothèse est une proposition que l'on cherche à vérifier. Une expérience est une situation contrôlée qui permet de tester une hypothèse. La variable contrôlée est un facteur maintenu constant pendant l'expérience. Un résultat reproductible est un résultat obtenu de nouveau dans les mêmes conditions. Une théorie est un ensemble d'explications confirmées par de nombreuses observations.
+
+La prise de notes et la révision
+La révision espacée consiste à revoir une notion à des intervalles de plus en plus longs. La récupération active est une méthode qui oblige à rappeler une information de mémoire. Une fiche de révision est un document court qui résume les notions essentielles. La carte mentale représente les idées sous forme de branches reliées à un thème central. Le quiz permet de vérifier ses connaissances et de repérer ses erreurs. Le sommeil aide la mémoire à consolider les apprentissages.
+
+L'apprentissage non supervisé
+L'apprentissage non supervisé est une approche qui cherche des structures dans des données sans étiquettes. Le partitionnement consiste à regrouper les observations qui se ressemblent. L'algorithme des k-moyennes est une méthode qui répartit les données en k groupes autour de centres. Un centroïde est le point moyen d'un groupe d'observations. La distance euclidienne mesure l'écart en ligne droite entre deux points. Le nombre de groupes est souvent choisi avec la méthode du coude.
+
+Les arbres de décision
+Un arbre de décision est un modèle qui pose une suite de questions sur les variables. Un nœud est un point de l'arbre où les données sont séparées selon une règle. Une feuille est l'extrémité de l'arbre qui donne la prédiction finale. L'entropie mesure le désordre des classes dans un ensemble d'exemples. La forêt aléatoire est un ensemble d'arbres entraînés sur des échantillons différents. Le vote majoritaire combine les prédictions de plusieurs modèles.
+
+L'analyse en composantes principales
+L'analyse en composantes principales est une méthode qui réduit le nombre de variables en conservant l'information. Une composante principale est une nouvelle variable formée par une combinaison des variables initiales. La réduction de dimension permet de visualiser des données complexes en deux ou trois dimensions. La variance expliquée indique la part d'information conservée par chaque composante. La standardisation consiste à centrer et à réduire chaque variable. La matrice de covariance décrit comment les variables varient ensemble.
+
+La préparation des données
+Le nettoyage des données est l'étape qui corrige les erreurs et les incohérences. Une valeur manquante est une case vide dans un tableau de données. L'imputation consiste à remplacer une valeur manquante par une estimation. Le doublon est une ligne répétée plusieurs fois dans un jeu de données. L'encodage one-hot transforme une variable catégorielle en plusieurs colonnes binaires. La normalisation ramène les valeurs dans un intervalle commun.
+
+Les probabilités
+Une probabilité est un nombre compris entre zéro et un qui mesure la chance qu'un événement se produise. Un événement est un ensemble de résultats possibles d'une expérience aléatoire. L'univers est l'ensemble de tous les résultats possibles. Deux événements indépendants sont des événements dont l'un ne change pas la probabilité de l'autre. La probabilité conditionnelle mesure la chance d'un événement sachant qu'un autre est réalisé. L'espérance est la valeur moyenne attendue d'une variable aléatoire.
+
+La loi normale
+La loi normale est une loi de probabilité dont la courbe a la forme d'une cloche. La courbe de la loi normale est symétrique autour de la moyenne. L'écart-type fixe la largeur de la cloche. La loi normale centrée réduite est une loi normale de moyenne zéro et d'écart-type un. Le théorème central limite indique que la moyenne de nombreux tirages suit approximativement une loi normale. Un score z mesure l'écart à la moyenne en nombre d'écarts-types.
+
+L'échantillonnage et les tests
+Un échantillon est une partie de la population observée pour en tirer des conclusions. La population est l'ensemble complet des individus étudiés. Un test d'hypothèse est une procédure qui décide entre deux hypothèses à partir des données. L'hypothèse nulle est l'hypothèse de départ que le test cherche à rejeter. La valeur p mesure la probabilité d'obtenir un résultat aussi extrême si l'hypothèse nulle est vraie. Un intervalle de confiance est une plage de valeurs qui contient probablement le paramètre étudié.
+
+Les vecteurs et les matrices
+Un vecteur est une liste ordonnée de nombres. Une matrice est un tableau rectangulaire de nombres. Le produit scalaire est un nombre obtenu en multipliant deux vecteurs composante par composante puis en additionnant. La transposée est la matrice obtenue en échangeant les lignes et les colonnes. Le produit matriciel combine les lignes d'une matrice avec les colonnes d'une autre. Une matrice carrée est une matrice qui possède autant de lignes que de colonnes.
+
+Les nombres et l'arithmétique
+Un nombre premier est un entier qui possède exactement deux diviseurs. Un diviseur est un nombre qui divise un autre nombre sans reste. Le plus grand commun diviseur est le plus grand entier qui divise deux nombres à la fois. Une fraction représente le quotient de deux entiers. Un pourcentage est une proportion exprimée sur cent. Le reste est la partie qui subsiste après une division euclidienne.
+
+L'effet de serre et le climat
+L'effet de serre est un phénomène naturel qui retient une partie de la chaleur du Soleil près de la Terre. Le dioxyde de carbone est un gaz à effet de serre produit par la combustion. Le réchauffement climatique est la hausse de la température moyenne de la planète. Les combustibles fossiles sont des sources d'énergie comme le charbon, le pétrole et le gaz. Une énergie renouvelable est une énergie qui se reconstitue rapidement à l'échelle humaine. La déforestation est la destruction des forêts par l'activité humaine.
+
+L'eau potable et l'assainissement
+L'eau potable est une eau que l'on peut boire sans danger pour la santé. Le traitement de l'eau consiste à éliminer les germes et les impuretés. Un forage est un puits profond qui permet d'atteindre une nappe d'eau. L'assainissement regroupe les moyens qui évacuent et traitent les eaux usées. Une maladie hydrique est une maladie transmise par une eau contaminée. Le lavage des mains protège contre de nombreuses infections.
+
+La nutrition
+La nutrition est l'étude des aliments et de leur rôle dans l'organisme. Les glucides sont des nutriments qui fournissent de l'énergie rapidement. Les protéines sont des nutriments qui servent à construire et à réparer les tissus. Les lipides sont des nutriments qui constituent une réserve d'énergie. Une vitamine est une substance indispensable en petite quantité au bon fonctionnement du corps. La malnutrition est un état causé par une alimentation insuffisante ou déséquilibrée.
+
+L'Empire du Mali
+L'Empire du Mali est un empire d'Afrique de l'Ouest qui a prospéré à partir du treizième siècle. Soundiata Keïta est le fondateur de l'Empire du Mali. Mansa Moussa est un souverain du Mali célèbre pour son pèlerinage à La Mecque en 1324. Tombouctou est une ville qui fut un grand centre de commerce et de savoir. Le commerce transsaharien est un échange de marchandises à travers le Sahara. Les manuscrits de Tombouctou représentent un patrimoine écrit de grande valeur.
+
+L'indépendance et la décolonisation
+La décolonisation est le processus par lequel des colonies obtiennent leur indépendance. L'indépendance est la situation d'un État qui se gouverne lui-même. Le Mali est devenu indépendant le 22 septembre 1960. Une colonie est un territoire dominé et administré par un État étranger. La souveraineté est le pouvoir suprême d'un État sur son territoire. L'Organisation de l'unité africaine est une organisation créée en 1963 pour rassembler les États africains.
+
+La population et la démographie
+La démographie est l'étude des populations humaines. Le taux de natalité mesure le nombre de naissances pour mille habitants. Le taux de mortalité mesure le nombre de décès pour mille habitants. L'accroissement naturel est la différence entre les naissances et les décès. L'exode rural est le départ des habitants des campagnes vers les villes. L'urbanisation est la croissance de la part de la population qui vit en ville.
+
+La mondialisation
+La mondialisation est l'intensification des échanges entre les pays du monde. Une exportation est une vente de biens ou de services à l'étranger. Une importation est un achat de biens ou de services à l'étranger. La balance commerciale est la différence entre les exportations et les importations. Une entreprise multinationale est une entreprise présente dans plusieurs pays. Le conteneur facilite le transport maritime des marchandises.
+
+L'entreprise et la gestion
+Une entreprise est une organisation qui produit des biens ou des services. Le chiffre d'affaires est le montant total des ventes d'une entreprise. Le bénéfice est la différence positive entre les recettes et les dépenses. Un budget est une prévision des recettes et des dépenses sur une période. La comptabilité enregistre les opérations financières d'une organisation. L'investissement est une dépense qui vise à augmenter la production future.
+
+La grammaire française
+Le nom est un mot qui désigne une personne, un animal, une chose ou une idée. Le verbe est le mot qui exprime une action ou un état. L'adjectif est un mot qui précise une qualité du nom. Le sujet est le groupe qui fait l'action exprimée par le verbe. Une phrase est une suite de mots qui a un sens complet. Le complément d'objet direct est le groupe qui reçoit directement l'action du verbe.
+
+L'apprentissage par renforcement
+L'apprentissage par renforcement est une approche où un agent apprend par essais et erreurs. Un agent est le programme qui choisit des actions dans un environnement. La récompense est un signal numérique qui indique si une action était bonne. Une politique est une règle qui associe une action à chaque situation. L'exploration consiste à essayer de nouvelles actions pour découvrir leur effet. L'exploitation consiste à choisir l'action qui semble la meilleure.
+
+Le stockage des données
+Un octet est une unité d'information composée de huit bits. Un bit est la plus petite unité d'information et vaut zéro ou un. Le disque dur est un support qui conserve les données même sans courant. Le nuage informatique désigne des serveurs distants accessibles par Internet. La compression réduit la taille d'un fichier en supprimant les redondances. Un format de fichier décrit la manière dont les données sont organisées dans un fichier.
+
+Le volcanisme et les séismes
+Un volcan est une ouverture de la croûte terrestre par laquelle sort du magma. Le magma est une roche fondue située en profondeur. La lave est le magma qui s'écoule à la surface. Un séisme est une secousse brusque du sol causée par la rupture de roches. L'épicentre est le point de la surface situé au-dessus de l'origine du séisme. La plaque tectonique est un grand morceau de la couche externe de la Terre.
+
+Le système solaire
+Le système solaire est l'ensemble formé par le Soleil et les objets qui tournent autour de lui. Le Soleil est une étoile qui produit de la lumière et de la chaleur. Une planète est un corps céleste qui tourne autour d'une étoile. La Lune est le satellite naturel de la Terre. L'orbite est la trajectoire d'un objet autour d'un autre. La gravitation est la force qui attire les corps les uns vers les autres.

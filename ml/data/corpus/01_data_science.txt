@@ -1,0 +1,44 @@
+# La moyenne arithmétique
+La moyenne arithmétique est la somme des valeurs divisée par le nombre de valeurs. Elle résume une série statistique par un seul nombre. La moyenne est sensible aux valeurs extrêmes. Une valeur aberrante est une observation très éloignée des autres valeurs de la série. La moyenne pondérée est une moyenne où chaque valeur reçoit un poids différent. Le calcul de la moyenne demande seulement une addition et une division.
+
+# La médiane et les quantiles
+La médiane est la valeur qui partage une série triée en deux moitiés de même effectif. La médiane résiste mieux aux valeurs extrêmes que la moyenne. Un quartile est une valeur qui découpe une série triée en quatre parts égales. L'écart interquartile est la différence entre le troisième et le premier quartile. Le diagramme en boîte représente la médiane, les quartiles et les valeurs aberrantes. Les quantiles servent à décrire la forme d'une distribution.
+
+# La variance et l'écart-type
+La variance est la moyenne des carrés des écarts à la moyenne. L'écart-type est la racine carrée de la variance. L'écart-type mesure la dispersion des valeurs autour de la moyenne. Une série homogène possède un petit écart-type. Le coefficient de variation est le rapport entre l'écart-type et la moyenne. La dispersion décrit à quel point les données sont étalées.
+
+# La corrélation
+La corrélation mesure la force du lien linéaire entre deux variables. Le coefficient de corrélation de Pearson est un nombre compris entre moins un et un. Une corrélation positive signifie que les deux variables augmentent ensemble. Une corrélation nulle signifie l'absence de lien linéaire. La corrélation ne prouve pas une relation de cause à effet. Le nuage de points permet de visualiser la relation entre deux variables.
+
+# La régression linéaire
+La régression linéaire est une méthode qui modélise une variable par une combinaison linéaire d'autres variables. La variable cible est la grandeur que le modèle cherche à prédire. Les variables explicatives sont les grandeurs utilisées pour faire la prédiction. La méthode des moindres carrés consiste à minimiser la somme des carrés des erreurs. Le résidu est la différence entre la valeur observée et la valeur prédite. Le coefficient de détermination mesure la part de variance expliquée par le modèle.
+
+# La classification supervisée
+La classification est une tâche qui consiste à attribuer une catégorie à chaque observation. L'apprentissage supervisé repose sur des exemples dont la réponse est connue. Une étiquette est la catégorie correcte associée à un exemple. La matrice de confusion est un tableau qui compare les classes prédites et les classes réelles. La précision est la proportion de prédictions positives qui sont correctes. Le rappel est la proportion de cas positifs que le modèle retrouve.
+
+# Le surapprentissage
+Le surapprentissage est une situation où le modèle apprend par cœur les données d'entraînement. Un modèle surajusté obtient de bons résultats en entraînement et de mauvais résultats sur de nouvelles données. Le jeu de validation sert à mesurer la performance sur des données non vues. La régularisation est une technique qui pénalise les modèles trop complexes. Le dropout consiste à désactiver au hasard des neurones pendant l'entraînement. L'arrêt précoce consiste à stopper l'entraînement quand l'erreur de validation remonte.
+
+# La validation croisée
+La validation croisée est une méthode qui évalue un modèle sur plusieurs découpages des données. Un pli est une partie des données réservée au test pendant une itération. La validation croisée à k plis découpe les données en k parties de taille proche. Le score final est la moyenne des scores obtenus sur chaque pli. Le jeu de test est un ensemble de données gardé de côté jusqu'à l'évaluation finale. La graine aléatoire permet de reproduire exactement le même découpage.
+
+# Les réseaux de neurones
+Un neurone artificiel est une unité qui calcule une somme pondérée de ses entrées. La fonction d'activation est une fonction non linéaire appliquée à la sortie du neurone. Une couche est un ensemble de neurones qui reçoivent les mêmes entrées. Un réseau profond est un réseau qui empile de nombreuses couches. Les poids sont les paramètres que le réseau ajuste pendant l'apprentissage. La fonction GELU est une activation lisse utilisée dans les modèles de langage.
+
+# La descente de gradient
+La descente de gradient est un algorithme qui ajuste les paramètres pour réduire la perte. La fonction de perte mesure l'écart entre les prédictions et les réponses attendues. Le gradient est le vecteur qui indique la direction de plus forte augmentation de la perte. Le taux d'apprentissage est le pas utilisé pour modifier les paramètres. La rétropropagation est la méthode qui calcule les gradients couche par couche. Un lot est un petit groupe d'exemples traités ensemble à chaque étape.
+
+# La tokenisation
+La tokenisation est l'opération qui découpe un texte en unités appelées jetons. Un jeton est une unité de texte comme un mot, une partie de mot ou un caractère. Le vocabulaire est l'ensemble des jetons connus par le tokenizer. L'encodage transforme un texte en une suite d'identifiants entiers. Le décodage transforme une suite d'identifiants en texte lisible. L'algorithme BPE fusionne progressivement les paires de symboles les plus fréquentes.
+
+# Les plongements lexicaux
+Un plongement est un vecteur de nombres réels qui représente un jeton. La couche de plongement est une table qui associe un vecteur à chaque identifiant. Les mots de sens proche obtiennent des vecteurs proches après l'entraînement. Le plongement de position est un vecteur qui indique la place du jeton dans la phrase. La dimension du plongement est le nombre de composantes de chaque vecteur. Le partage des poids consiste à utiliser la même matrice pour l'entrée et la sortie du modèle.
+
+# Le mécanisme d'attention
+L'attention est un mécanisme qui permet à chaque jeton de regarder les autres jetons. Le score d'attention mesure la similarité entre une requête et une clé. La fonction softmax transforme des scores en poids positifs dont la somme vaut un. Le vecteur de contexte est la somme des valeurs pondérée par les poids d'attention. Le masque causal empêche un jeton de voir les jetons futurs. L'attention multi-têtes calcule plusieurs attentions en parallèle sur des sous-espaces différents.
+
+# Le modèle Transformer
+Le Transformer est une architecture de réseau fondée sur le mécanisme d'attention. Un bloc Transformer contient une couche d'attention et un petit réseau à propagation avant. La normalisation de couche ramène les activations à une moyenne nulle et une variance unitaire. La connexion résiduelle ajoute l'entrée d'un bloc à sa sortie. Un modèle GPT est un décodeur qui prédit le jeton suivant à partir des jetons précédents. La perplexité mesure à quel point un modèle de langage est surpris par un texte.
+
+# Les bases de données relationnelles
+Une base de données relationnelle est un ensemble de tables reliées entre elles. Une table est une structure composée de lignes et de colonnes. La clé primaire est une colonne qui identifie chaque ligne de façon unique. La clé étrangère est une colonne qui fait référence à la clé primaire d'une autre table. Le langage SQL sert à interroger et à modifier les données. Une jointure combine les lignes de plusieurs tables selon une condition.

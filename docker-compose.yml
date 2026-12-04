@@ -1,0 +1,22 @@
+# Base PostgreSQL de développement. Usage : docker compose up -d db
+# Les identifiants viennent du fichier .env (voir .env.example) ; aucune valeur par défaut en dur.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?définir POSTGRES_USER dans .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
+      POSTGRES_DB: ${POSTGRES_DB:-qrya}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"   # exposé uniquement en local
+    volumes:
+      - qrya_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  qrya_pgdata:

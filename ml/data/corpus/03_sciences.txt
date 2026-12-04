@@ -1,0 +1,41 @@
+# La cellule
+La cellule est l'unité de base de tous les êtres vivants. La membrane plasmique est une enveloppe qui sépare la cellule de son milieu. Le noyau est l'organite qui contient le matériel génétique. Le cytoplasme est le milieu interne situé entre la membrane et le noyau. La mitochondrie est l'organite qui produit l'énergie de la cellule. Les bactéries sont des cellules sans noyau.
+
+# L'ADN et les gènes
+L'ADN est une molécule qui porte l'information génétique. Un gène est une portion d'ADN qui code une protéine. Le génome est l'ensemble du matériel génétique d'un organisme. Une mutation est une modification de la séquence de l'ADN. Le chromosome est une structure formée d'ADN très compacté. La réplication est le processus qui copie l'ADN avant la division cellulaire.
+
+# La photosynthèse
+La photosynthèse est le processus par lequel les plantes fabriquent de la matière organique à partir de la lumière. La chlorophylle est le pigment vert qui capte l'énergie lumineuse. Les feuilles absorbent le dioxyde de carbone de l'air. La photosynthèse produit du glucose et libère du dioxygène. Le chloroplaste est l'organite où se déroule la photosynthèse. Les plantes sont des producteurs qui forment la base des chaînes alimentaires.
+
+# La respiration cellulaire
+La respiration cellulaire est le processus qui libère l'énergie contenue dans le glucose. Le dioxygène est le gaz consommé pendant la respiration. La respiration produit du dioxyde de carbone et de l'eau. L'ATP est la molécule qui stocke l'énergie utilisable par la cellule. La fermentation est une voie qui produit de l'énergie sans dioxygène. Les muscles consomment beaucoup d'énergie pendant l'effort.
+
+# Le système immunitaire
+Le système immunitaire est l'ensemble des défenses de l'organisme contre les microbes. Un antigène est une molécule reconnue comme étrangère par l'organisme. Un anticorps est une protéine qui se fixe sur un antigène précis. Les globules blancs sont des cellules qui combattent les infections. Le vaccin est une préparation qui apprend au système immunitaire à reconnaître un microbe. La mémoire immunitaire permet une réponse plus rapide lors d'une seconde infection.
+
+# L'écosystème
+Un écosystème est un ensemble formé par des êtres vivants et leur milieu. Le biotope est le milieu physique où vivent les êtres vivants. La biocénose est l'ensemble des êtres vivants d'un écosystème. Une chaîne alimentaire est une suite d'êtres vivants où chacun mange le précédent. Les décomposeurs sont des organismes qui transforment la matière morte en matière minérale. La biodiversité est la variété des espèces présentes dans un milieu.
+
+# L'évolution des espèces
+L'évolution est la transformation des espèces au cours des générations. La sélection naturelle est le mécanisme qui favorise les individus les mieux adaptés à leur milieu. Une espèce est un groupe d'individus capables de se reproduire entre eux. Un fossile est un reste d'organisme conservé dans une roche. L'adaptation est un caractère qui augmente les chances de survie dans un milieu. La variation génétique fournit la matière première de l'évolution.
+
+# L'atome
+L'atome est la plus petite partie d'un élément chimique. Le noyau atomique est la partie centrale de l'atome qui contient les protons et les neutrons. Un électron est une particule de charge négative qui se déplace autour du noyau. Le proton est une particule de charge positive située dans le noyau. Le numéro atomique est le nombre de protons d'un atome. Un ion est un atome qui a gagné ou perdu des électrons.
+
+# Les réactions chimiques
+Une réaction chimique est une transformation où des réactifs donnent des produits. Les réactifs sont les espèces chimiques consommées pendant la réaction. Les produits sont les espèces chimiques formées par la réaction. L'équation chimique décrit une réaction avec des symboles et des coefficients. La conservation de la masse signifie que la masse totale ne change pas pendant la réaction. Un catalyseur est une substance qui accélère une réaction sans être consommée.
+
+# L'énergie
+L'énergie est une grandeur qui mesure la capacité à produire un travail ou de la chaleur. Le joule est l'unité de l'énergie dans le système international. L'énergie cinétique est l'énergie liée au mouvement d'un objet. L'énergie potentielle est l'énergie liée à la position d'un objet. L'énergie solaire est une énergie renouvelable fournie par le rayonnement du Soleil. La conservation de l'énergie signifie que l'énergie se transforme sans disparaître.
+
+# La force et le mouvement
+Une force est une action capable de modifier le mouvement d'un objet. Le newton est l'unité de la force. La vitesse est le rapport entre la distance parcourue et la durée du trajet. L'accélération mesure la variation de la vitesse au cours du temps. Le poids est la force exercée par la Terre sur un objet. Le principe d'inertie indique qu'un objet sans force garde un mouvement rectiligne uniforme.
+
+# L'électricité
+Le courant électrique est un déplacement ordonné de charges électriques. La tension électrique se mesure en volts avec un voltmètre. L'intensité du courant se mesure en ampères avec un ampèremètre. Une résistance est un composant qui s'oppose au passage du courant. La loi d'Ohm relie la tension, l'intensité et la résistance. Un circuit en série est un circuit où les composants forment une seule boucle.
+
+# La lumière
+La lumière est une onde électromagnétique qui se propage en ligne droite dans un milieu homogène. La vitesse de la lumière dans le vide vaut environ trois cent mille kilomètres par seconde. La réfraction est le changement de direction de la lumière quand elle change de milieu. Le spectre est l'ensemble des couleurs obtenues en décomposant la lumière blanche. Un prisme est un objet transparent qui décompose la lumière. La lentille convergente concentre les rayons lumineux en un point.
+
+# Le cycle de l'eau
+Le cycle de l'eau est la circulation permanente de l'eau entre les océans, l'atmosphère et les continents. L'évaporation est le passage de l'eau de l'état liquide à l'état gazeux. La condensation est le passage de la vapeur d'eau à l'état liquide. Les précipitations sont l'eau qui tombe des nuages sous forme de pluie ou de grêle. Le ruissellement est l'écoulement de l'eau à la surface du sol. Une nappe phréatique est une réserve d'eau souterraine.

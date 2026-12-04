@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/*
+ * QRYA Study Studio — tokens
+ * Encre marine (structure), bleu signal (action), papier froid (fond), vert acquis (réussite).
+ */
+:root {
+  --ink: #0b1d3a;
+  --ink-soft: #16305a;
+  --paper: #f5f7fb;
+  --surface: #ffffff;
+  --line: #dce3ee;
+  --line-strong: #c3cddd;
+  --text: #0e1a2e;
+  --text-muted: #52607a;
+  --signal: #2f5bea;
+  --signal-hover: #2448c4;
+  --signal-soft: #e8eefe;
+  --success: #11784f;
+  --success-soft: #e3f3ea;
+  --warning: #9a5800;
+  --warning-soft: #fdf1dc;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+
+  /* Noms attendus par shadcn/ui */
+  --background: var(--paper);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--signal);
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f8;
+  --secondary-foreground: var(--ink);
+  --muted: #eef2f8;
+  --muted-foreground: var(--text-muted);
+  --accent: var(--signal-soft);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--signal);
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-signal-hover: var(--signal-hover);
+  --color-signal-soft: var(--signal-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    letter-spacing: -0.012em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--signal-soft);
+    color: var(--ink);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .measure {
+    max-width: 68ch;
+  }
+}
+
+/* Squelettes : pulsation douce, coupée si l'utilisateur réduit les animations. */
+@keyframes qrya-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+.skeleton {
+  animation: qrya-pulse 1.6s ease-in-out infinite;
+  background: #e6ebf3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes qrya-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Impression / PDF d'un résumé : sans navigation ni barres, pleine largeur, sections non coupées. */
+@media print {
+  aside,
+  .min-h-dvh > header,
+  nav[aria-label^="Navigation principale"],
+  .sticky,
+  .print-hide {
+    display: none !important;
+  }
+  body,
+  main {
+    background: #fff !important;
+  }
+  .min-h-dvh {
+    display: block !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  .print-flat {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    break-inside: avoid;
+  }
+  .print-flat + .print-flat {
+    margin-top: 1.25rem;
+  }
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}

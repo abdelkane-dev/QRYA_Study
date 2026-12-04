@@ -1,0 +1,74 @@
+{
+  "created_at": "2026-12-02T16:26:27+00:00",
+  "seed": 42,
+  "provenance": {
+    "corpus": "Textes français originaux rédigés localement pour ce projet (vulgarisation générale), voir ml/README.md. Aucun texte téléchargé.",
+    "instruct": "Paires SYNTHÉTIQUES générées par règles (gabarits) à partir des phrases définitoires du corpus ; non rédigées par un humain."
+  },
+  "corpus_files": {
+    "01_data_science.txt": "c7e7190799e84cba",
+    "02_informatique.txt": "7400003301a19e2b",
+    "03_sciences.txt": "42787a4199b4f17f",
+    "04_societe.txt": "b38e72e689bdca60",
+    "05_complements.txt": "899bc9368ec2b9a3"
+  },
+  "sections": {
+    "total": 70,
+    "train": 60,
+    "val": 10,
+    "val_titles": [
+      "Le surapprentissage",
+      "La validation croisée",
+      "L'algorithme",
+      "La complexité algorithmique",
+      "Le réseau Internet",
+      "La sécurité informatique",
+      "L'agriculture",
+      "La démocratie",
+      "Les fonctions et les dérivées",
+      "Les grands modèles de langage"
+    ]
+  },
+  "corpus_chars": {
+    "train": 26816,
+    "val": 4668
+  },
+  "corpus_words": {
+    "train": 4281,
+    "val": 737
+  },
+  "instruct_examples": {
+    "train": 2852,
+    "val": 254,
+    "train_by_task": {
+      "true_false": 668,
+      "open": 668,
+      "mcq": 668,
+      "summary": 180,
+      "flashcard": 668
+    },
+    "val_by_task": {
+      "true_false": 56,
+      "flashcard": 56,
+      "open": 56,
+      "mcq": 56,
+      "summary": 30
+    }
+  },
+  "tokenizer": {
+    "vocab_size": 1024,
+    "merges": 748,
+    "corpus_train_tokens": 9224,
+    "corpus_val_tokens": 1769
+  },
+  "instruct_seq_tokens": {
+    "train": {
+      "max": 340,
+      "mean": 161.8
+    },
+    "val": {
+      "max": 333,
+      "mean": 192.1
+    }
+  }
+}

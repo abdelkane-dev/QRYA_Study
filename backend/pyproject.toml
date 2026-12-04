@@ -1,0 +1,10 @@
+[project]
+name = "qrya-study-backend"
+version = "0.1.0"
+description = "API FastAPI de QRYA Study Studio"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"

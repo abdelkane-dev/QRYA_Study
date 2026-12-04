@@ -1,0 +1,36 @@
+{
+  "model_config": {
+    "vocab_size": 1024,
+    "context_length": 352,
+    "emb_dim": 128,
+    "n_heads": 4,
+    "n_layers": 4,
+    "drop_rate": 0.1,
+    "qkv_bias": false,
+    "tie_weights": true
+  },
+  "train_args": {
+    "stage": "pretrain",
+    "data_dir": "C:\\Users\\Lenovo\\Documents\\QRYA_Study\\ml\\data\\processed",
+    "out_dir": "C:\\Users\\Lenovo\\Documents\\QRYA_Study\\ml\\checkpoints",
+    "run_name": "qrya-gpt-pretrain",
+    "preset": "tiny",
+    "context_length": 352,
+    "dropout": null,
+    "init_from": null,
+    "resume": false,
+    "max_steps": 400,
+    "max_minutes": 20.0,
+    "batch_size": 16,
+    "block_size": 128,
+    "lr": 0.001,
+    "min_lr": 0.0001,
+    "warmup": 40,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "eval_every": 50,
+    "seed": 42,
+    "threads": null
+  },
+  "num_parameters": 967936
+}

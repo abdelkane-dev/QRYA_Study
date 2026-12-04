@@ -1,0 +1,9 @@
+# Environnement du modèle perso QRYA-GPT (CPU uniquement), venv `.venv-ml` à la racine du dépôt.
+# Installation de torch en version CPU (pas de CUDA, ~200 Mo au lieu de ~2 Go) :
+#   .venv-ml\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   .venv-ml\Scripts\python -m pip install -r ml\requirements.txt
+torch>=2.6          # testé avec 2.15.0+cpu ; >=2.6 requis pour torch.load(weights_only=True) + safe_globals
+numpy>=2.0          # évite un avertissement de torch
+pydantic>=2.7       # evaluate.py valide les sorties avec le contrat du backend
+pytest>=8
+psutil>=5.9         # facultatif : mémoire du processus dans les rapports

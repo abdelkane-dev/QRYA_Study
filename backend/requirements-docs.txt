@@ -1,0 +1,9 @@
+# Dépendances du pipeline documentaire (backend/app/documents). Versions testées (Python 3.13).
+# PyMuPDF est sous licence AGPL-3.0 (voir docs/LIMITES.md, section sécurité/licences).
+# pymupdf4llm et pymupdf_layout ne sont PAS requis : aucun import dans le code.
+pymupdf==2.2
+python-docx==1.2.0
+python-pptx==1.0.2
+charset-normalizer==3.5.3
+# Tests : pytest ; app.contracts utilise pydantic>=2 (géré par requirements.txt de backend-core).
+# OCR optionnel (non installé, non testé avec un vrai moteur) : pytesseract + Tesseract, ou rapidocr_onnxruntime.

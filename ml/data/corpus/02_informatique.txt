@@ -1,0 +1,23 @@
+# L'algorithme
+Un algorithme est une suite finie d'instructions qui résout un problème. Une instruction est une action élémentaire exécutée par la machine. Une boucle est une structure qui répète un bloc d'instructions. Une condition permet de choisir entre deux suites d'instructions. Le pseudo-code est une description d'un algorithme indépendante du langage de programmation. La terminaison garantit que l'algorithme s'arrête après un nombre fini d'étapes.
+
+# La complexité algorithmique
+La complexité est une mesure des ressources nécessaires à un algorithme. La complexité en temps compte le nombre d'opérations effectuées. La complexité en mémoire évalue l'espace occupé pendant l'exécution. La notation grand O décrit la croissance du coût quand la taille des données augmente. Un algorithme linéaire est un algorithme dont le coût augmente proportionnellement à la taille des données. La recherche dichotomique divise l'intervalle de recherche par deux à chaque étape.
+
+# Les structures de données
+Une structure de données est une manière d'organiser des informations en mémoire. Un tableau est une suite d'éléments rangés à des positions numérotées. Une liste chaînée est une suite d'éléments reliés par des pointeurs. Une pile est une structure où le dernier élément ajouté sort le premier. Une file est une structure où le premier élément ajouté sort le premier. Un dictionnaire associe des clés à des valeurs.
+
+# Le réseau Internet
+Internet est un réseau mondial qui relie des millions de réseaux informatiques. Une adresse IP est un numéro qui identifie une machine sur le réseau. Un protocole est un ensemble de règles qui organise la communication entre machines. Le protocole HTTP sert à échanger des pages web entre un client et un serveur. Le système DNS traduit les noms de domaine en adresses IP. Un routeur est un appareil qui achemine les paquets vers leur destination.
+
+# La cryptographie
+La cryptographie est la science qui protège les messages contre les lecteurs non autorisés. Le chiffrement transforme un message clair en message illisible. Une clé est une information secrète qui permet de chiffrer ou de déchiffrer. Le chiffrement symétrique utilise la même clé pour chiffrer et pour déchiffrer. Le chiffrement asymétrique repose sur une clé publique et une clé privée. Une fonction de hachage produit une empreinte de taille fixe à partir d'un message.
+
+# Le système d'exploitation
+Le système d'exploitation est le logiciel qui gère le matériel d'un ordinateur. Un processus est un programme en cours d'exécution. La mémoire vive est une mémoire rapide qui perd son contenu à l'extinction. Le système de fichiers organise le stockage des fichiers sur le disque. Un pilote est un programme qui permet au système de communiquer avec un périphérique. L'ordonnanceur décide quel processus utilise le processeur à chaque instant.
+
+# La programmation en Python
+Python est un langage de programmation interprété et facile à lire. Une variable est un nom qui désigne une valeur en mémoire. Une fonction est un bloc de code réutilisable qui reçoit des paramètres. Une liste est une collection ordonnée et modifiable d'éléments. Une exception est un événement qui signale une erreur pendant l'exécution. Une bibliothèque est un ensemble de modules prêts à l'emploi.
+
+# La sécurité informatique
+La sécurité informatique est l'ensemble des moyens qui protègent les systèmes et les données. Un mot de passe est un secret qui prouve l'identité d'un utilisateur. L'authentification consiste à vérifier l'identité d'une personne. L'autorisation détermine les actions qu'un utilisateur a le droit de faire. Un logiciel malveillant est un programme conçu pour nuire à un système. La sauvegarde est une copie des données qui permet de les restaurer après un incident.

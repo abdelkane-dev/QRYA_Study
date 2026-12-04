@@ -1,0 +1,7 @@
+# Checkpoints : seuls les meilleurs poids instruct (≈ 12 Mo) sont utiles au backend ;
+# les états intermédiaires (ckpt_last avec optimiseur, .tmp) restent locaux.
+checkpoints/**/ckpt_last.pt
+checkpoints/**/*.tmp
+checkpoints/*_stdout.log
+__pycache__/
+.pytest_cache/

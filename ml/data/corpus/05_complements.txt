@@ -1,0 +1,71 @@
+# L'apprentissage non supervisé
+L'apprentissage non supervisé est une approche qui cherche des structures dans des données sans étiquettes. Le partitionnement consiste à regrouper les observations qui se ressemblent. L'algorithme des k-moyennes est une méthode qui répartit les données en k groupes autour de centres. Un centroïde est le point moyen d'un groupe d'observations. La distance euclidienne mesure l'écart en ligne droite entre deux points. Le nombre de groupes est souvent choisi avec la méthode du coude.
+
+# Les arbres de décision
+Un arbre de décision est un modèle qui pose une suite de questions sur les variables. Un nœud est un point de l'arbre où les données sont séparées selon une règle. Une feuille est l'extrémité de l'arbre qui donne la prédiction finale. L'entropie mesure le désordre des classes dans un ensemble d'exemples. La forêt aléatoire est un ensemble d'arbres entraînés sur des échantillons différents. Le vote majoritaire combine les prédictions de plusieurs modèles.
+
+# L'analyse en composantes principales
+L'analyse en composantes principales est une méthode qui réduit le nombre de variables en conservant l'information. Une composante principale est une nouvelle variable formée par une combinaison des variables initiales. La réduction de dimension permet de visualiser des données complexes en deux ou trois dimensions. La variance expliquée indique la part d'information conservée par chaque composante. La standardisation consiste à centrer et à réduire chaque variable. La matrice de covariance décrit comment les variables varient ensemble.
+
+# La préparation des données
+Le nettoyage des données est l'étape qui corrige les erreurs et les incohérences. Une valeur manquante est une case vide dans un tableau de données. L'imputation consiste à remplacer une valeur manquante par une estimation. Le doublon est une ligne répétée plusieurs fois dans un jeu de données. L'encodage one-hot transforme une variable catégorielle en plusieurs colonnes binaires. La normalisation ramène les valeurs dans un intervalle commun.
+
+# Les probabilités
+Une probabilité est un nombre compris entre zéro et un qui mesure la chance qu'un événement se produise. Un événement est un ensemble de résultats possibles d'une expérience aléatoire. L'univers est l'ensemble de tous les résultats possibles. Deux événements indépendants sont des événements dont l'un ne change pas la probabilité de l'autre. La probabilité conditionnelle mesure la chance d'un événement sachant qu'un autre est réalisé. L'espérance est la valeur moyenne attendue d'une variable aléatoire.
+
+# La loi normale
+La loi normale est une loi de probabilité dont la courbe a la forme d'une cloche. La courbe de la loi normale est symétrique autour de la moyenne. L'écart-type fixe la largeur de la cloche. La loi normale centrée réduite est une loi normale de moyenne zéro et d'écart-type un. Le théorème central limite indique que la moyenne de nombreux tirages suit approximativement une loi normale. Un score z mesure l'écart à la moyenne en nombre d'écarts-types.
+
+# L'échantillonnage et les tests
+Un échantillon est une partie de la population observée pour en tirer des conclusions. La population est l'ensemble complet des individus étudiés. Un test d'hypothèse est une procédure qui décide entre deux hypothèses à partir des données. L'hypothèse nulle est l'hypothèse de départ que le test cherche à rejeter. La valeur p mesure la probabilité d'obtenir un résultat aussi extrême si l'hypothèse nulle est vraie. Un intervalle de confiance est une plage de valeurs qui contient probablement le paramètre étudié.
+
+# Les fonctions et les dérivées
+Une fonction est une relation qui associe à chaque nombre une seule image. La dérivée mesure la vitesse de variation d'une fonction. Une fonction croissante est une fonction dont les valeurs augmentent quand la variable augmente. Le maximum est la plus grande valeur atteinte par une fonction. La tangente est la droite qui touche la courbe en un point avec la même pente. L'intégrale représente l'aire sous la courbe d'une fonction.
+
+# Les vecteurs et les matrices
+Un vecteur est une liste ordonnée de nombres. Une matrice est un tableau rectangulaire de nombres. Le produit scalaire est un nombre obtenu en multipliant deux vecteurs composante par composante puis en additionnant. La transposée est la matrice obtenue en échangeant les lignes et les colonnes. Le produit matriciel combine les lignes d'une matrice avec les colonnes d'une autre. Une matrice carrée est une matrice qui possède autant de lignes que de colonnes.
+
+# Les nombres et l'arithmétique
+Un nombre premier est un entier qui possède exactement deux diviseurs. Un diviseur est un nombre qui divise un autre nombre sans reste. Le plus grand commun diviseur est le plus grand entier qui divise deux nombres à la fois. Une fraction représente le quotient de deux entiers. Un pourcentage est une proportion exprimée sur cent. Le reste est la partie qui subsiste après une division euclidienne.
+
+# L'effet de serre et le climat
+L'effet de serre est un phénomène naturel qui retient une partie de la chaleur du Soleil près de la Terre. Le dioxyde de carbone est un gaz à effet de serre produit par la combustion. Le réchauffement climatique est la hausse de la température moyenne de la planète. Les combustibles fossiles sont des sources d'énergie comme le charbon, le pétrole et le gaz. Une énergie renouvelable est une énergie qui se reconstitue rapidement à l'échelle humaine. La déforestation est la destruction des forêts par l'activité humaine.
+
+# L'eau potable et l'assainissement
+L'eau potable est une eau que l'on peut boire sans danger pour la santé. Le traitement de l'eau consiste à éliminer les germes et les impuretés. Un forage est un puits profond qui permet d'atteindre une nappe d'eau. L'assainissement regroupe les moyens qui évacuent et traitent les eaux usées. Une maladie hydrique est une maladie transmise par une eau contaminée. Le lavage des mains protège contre de nombreuses infections.
+
+# La nutrition
+La nutrition est l'étude des aliments et de leur rôle dans l'organisme. Les glucides sont des nutriments qui fournissent de l'énergie rapidement. Les protéines sont des nutriments qui servent à construire et à réparer les tissus. Les lipides sont des nutriments qui constituent une réserve d'énergie. Une vitamine est une substance indispensable en petite quantité au bon fonctionnement du corps. La malnutrition est un état causé par une alimentation insuffisante ou déséquilibrée.
+
+# L'Empire du Mali
+L'Empire du Mali est un empire d'Afrique de l'Ouest qui a prospéré à partir du treizième siècle. Soundiata Keïta est le fondateur de l'Empire du Mali. Mansa Moussa est un souverain du Mali célèbre pour son pèlerinage à La Mecque en 1324. Tombouctou est une ville qui fut un grand centre de commerce et de savoir. Le commerce transsaharien est un échange de marchandises à travers le Sahara. Les manuscrits de Tombouctou représentent un patrimoine écrit de grande valeur.
+
+# L'indépendance et la décolonisation
+La décolonisation est le processus par lequel des colonies obtiennent leur indépendance. L'indépendance est la situation d'un État qui se gouverne lui-même. Le Mali est devenu indépendant le 22 septembre 1960. Une colonie est un territoire dominé et administré par un État étranger. La souveraineté est le pouvoir suprême d'un État sur son territoire. L'Organisation de l'unité africaine est une organisation créée en 1963 pour rassembler les États africains.
+
+# La population et la démographie
+La démographie est l'étude des populations humaines. Le taux de natalité mesure le nombre de naissances pour mille habitants. Le taux de mortalité mesure le nombre de décès pour mille habitants. L'accroissement naturel est la différence entre les naissances et les décès. L'exode rural est le départ des habitants des campagnes vers les villes. L'urbanisation est la croissance de la part de la population qui vit en ville.
+
+# La mondialisation
+La mondialisation est l'intensification des échanges entre les pays du monde. Une exportation est une vente de biens ou de services à l'étranger. Une importation est un achat de biens ou de services à l'étranger. La balance commerciale est la différence entre les exportations et les importations. Une entreprise multinationale est une entreprise présente dans plusieurs pays. Le conteneur facilite le transport maritime des marchandises.
+
+# L'entreprise et la gestion
+Une entreprise est une organisation qui produit des biens ou des services. Le chiffre d'affaires est le montant total des ventes d'une entreprise. Le bénéfice est la différence positive entre les recettes et les dépenses. Un budget est une prévision des recettes et des dépenses sur une période. La comptabilité enregistre les opérations financières d'une organisation. L'investissement est une dépense qui vise à augmenter la production future.
+
+# La grammaire française
+Le nom est un mot qui désigne une personne, un animal, une chose ou une idée. Le verbe est le mot qui exprime une action ou un état. L'adjectif est un mot qui précise une qualité du nom. Le sujet est le groupe qui fait l'action exprimée par le verbe. Une phrase est une suite de mots qui a un sens complet. Le complément d'objet direct est le groupe qui reçoit directement l'action du verbe.
+
+# L'apprentissage par renforcement
+L'apprentissage par renforcement est une approche où un agent apprend par essais et erreurs. Un agent est le programme qui choisit des actions dans un environnement. La récompense est un signal numérique qui indique si une action était bonne. Une politique est une règle qui associe une action à chaque situation. L'exploration consiste à essayer de nouvelles actions pour découvrir leur effet. L'exploitation consiste à choisir l'action qui semble la meilleure.
+
+# Les grands modèles de langage
+Un modèle de langage est un modèle qui estime la probabilité d'une suite de mots. Un grand modèle de langage est un réseau entraîné sur de très grandes quantités de texte. Le pré-entraînement est la phase où le modèle apprend à prédire le jeton suivant sur un corpus général. L'affinage consiste à adapter un modèle pré-entraîné à une tâche précise. Une hallucination est une réponse inventée présentée comme un fait. La température contrôle le caractère plus ou moins aléatoire de la génération.
+
+# Le stockage des données
+Un octet est une unité d'information composée de huit bits. Un bit est la plus petite unité d'information et vaut zéro ou un. Le disque dur est un support qui conserve les données même sans courant. Le nuage informatique désigne des serveurs distants accessibles par Internet. La compression réduit la taille d'un fichier en supprimant les redondances. Un format de fichier décrit la manière dont les données sont organisées dans un fichier.
+
+# Le volcanisme et les séismes
+Un volcan est une ouverture de la croûte terrestre par laquelle sort du magma. Le magma est une roche fondue située en profondeur. La lave est le magma qui s'écoule à la surface. Un séisme est une secousse brusque du sol causée par la rupture de roches. L'épicentre est le point de la surface situé au-dessus de l'origine du séisme. La plaque tectonique est un grand morceau de la couche externe de la Terre.
+
+# Le système solaire
+Le système solaire est l'ensemble formé par le Soleil et les objets qui tournent autour de lui. Le Soleil est une étoile qui produit de la lumière et de la chaleur. Une planète est un corps céleste qui tourne autour d'une étoile. La Lune est le satellite naturel de la Terre. L'orbite est la trajectoire d'un objet autour d'un autre. La gravitation est la force qui attire les corps les uns vers les autres.

@@ -1,0 +1,29 @@
+Le surapprentissage
+Le surapprentissage est une situation où le modèle apprend par cœur les données d'entraînement. Un modèle surajusté obtient de bons résultats en entraînement et de mauvais résultats sur de nouvelles données. Le jeu de validation sert à mesurer la performance sur des données non vues. La régularisation est une technique qui pénalise les modèles trop complexes. Le dropout consiste à désactiver au hasard des neurones pendant l'entraînement. L'arrêt précoce consiste à stopper l'entraînement quand l'erreur de validation remonte.
+
+La validation croisée
+La validation croisée est une méthode qui évalue un modèle sur plusieurs découpages des données. Un pli est une partie des données réservée au test pendant une itération. La validation croisée à k plis découpe les données en k parties de taille proche. Le score final est la moyenne des scores obtenus sur chaque pli. Le jeu de test est un ensemble de données gardé de côté jusqu'à l'évaluation finale. La graine aléatoire permet de reproduire exactement le même découpage.
+
+L'algorithme
+Un algorithme est une suite finie d'instructions qui résout un problème. Une instruction est une action élémentaire exécutée par la machine. Une boucle est une structure qui répète un bloc d'instructions. Une condition permet de choisir entre deux suites d'instructions. Le pseudo-code est une description d'un algorithme indépendante du langage de programmation. La terminaison garantit que l'algorithme s'arrête après un nombre fini d'étapes.
+
+La complexité algorithmique
+La complexité est une mesure des ressources nécessaires à un algorithme. La complexité en temps compte le nombre d'opérations effectuées. La complexité en mémoire évalue l'espace occupé pendant l'exécution. La notation grand O décrit la croissance du coût quand la taille des données augmente. Un algorithme linéaire est un algorithme dont le coût augmente proportionnellement à la taille des données. La recherche dichotomique divise l'intervalle de recherche par deux à chaque étape.
+
+Le réseau Internet
+Internet est un réseau mondial qui relie des millions de réseaux informatiques. Une adresse IP est un numéro qui identifie une machine sur le réseau. Un protocole est un ensemble de règles qui organise la communication entre machines. Le protocole HTTP sert à échanger des pages web entre un client et un serveur. Le système DNS traduit les noms de domaine en adresses IP. Un routeur est un appareil qui achemine les paquets vers leur destination.
+
+La sécurité informatique
+La sécurité informatique est l'ensemble des moyens qui protègent les systèmes et les données. Un mot de passe est un secret qui prouve l'identité d'un utilisateur. L'authentification consiste à vérifier l'identité d'une personne. L'autorisation détermine les actions qu'un utilisateur a le droit de faire. Un logiciel malveillant est un programme conçu pour nuire à un système. La sauvegarde est une copie des données qui permet de les restaurer après un incident.
+
+L'agriculture
+L'agriculture est l'ensemble des activités qui produisent des végétaux et des animaux utiles. Le mil est une céréale adaptée aux climats secs. La rotation des cultures consiste à alterner les plantes cultivées sur une même parcelle. L'engrais est une substance qui apporte des éléments nutritifs aux plantes. Le rendement mesure la quantité récoltée par unité de surface. L'élevage est l'activité qui consiste à nourrir et à faire reproduire des animaux.
+
+La démocratie
+La démocratie est un régime politique où le pouvoir appartient au peuple. Le suffrage universel est le droit de vote accordé à tous les citoyens adultes. La séparation des pouvoirs consiste à confier les pouvoirs à des institutions distinctes. Le pouvoir législatif est le pouvoir de voter les lois. La constitution est le texte qui fixe l'organisation de l'État. Un citoyen est une personne qui possède des droits et des devoirs dans un État.
+
+Les fonctions et les dérivées
+Une fonction est une relation qui associe à chaque nombre une seule image. La dérivée mesure la vitesse de variation d'une fonction. Une fonction croissante est une fonction dont les valeurs augmentent quand la variable augmente. Le maximum est la plus grande valeur atteinte par une fonction. La tangente est la droite qui touche la courbe en un point avec la même pente. L'intégrale représente l'aire sous la courbe d'une fonction.
+
+Les grands modèles de langage
+Un modèle de langage est un modèle qui estime la probabilité d'une suite de mots. Un grand modèle de langage est un réseau entraîné sur de très grandes quantités de texte. Le pré-entraînement est la phase où le modèle apprend à prédire le jeton suivant sur un corpus général. L'affinage consiste à adapter un modèle pré-entraîné à une tâche précise. Une hallucination est une réponse inventée présentée comme un fait. La température contrôle le caractère plus ou moins aléatoire de la génération.

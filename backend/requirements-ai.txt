@@ -1,0 +1,5 @@
+# Dépendances du moteur IA (engine-api + validation commune). Versions exactes : constraints.txt
+httpx>=0.27,<1
+pydantic>=2.7,<3
+# Tests
+pytest>=8.3,<10
