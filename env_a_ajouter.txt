@@ -1,0 +1,9 @@
+# --- Modèle perso : Qwen2.5-1.5B + QLoRA, servi par son guichet (voir BRANCHER_MON_MODELE.md) ---
+# Quel modèle le moteur custom doit utiliser (choix explicite). Chemin vu depuis backend/ (là où on lance uvicorn), d où le « ../ ».
+QRYA_CUSTOM_MODEL_DIR=../ml/checkpoints/quiz-qwen-qlora
+# Adresse du guichet : elle CHANGE à chaque fois qu'il est rallumé (notebook 7). Redémarrer le backend après l'avoir changée.
+QUIZ_API_URL=https://mots-au-hasard.trycloudflare.com
+# Mot de passe du guichet (en-tête X-API-Key).
+QUIZ_API_KEY=le-mot-de-passe-du-guichet
+# Facultatif : délai maximum d'attente d'une réponse du guichet, en secondes.
+# QUIZ_API_DELAI=120

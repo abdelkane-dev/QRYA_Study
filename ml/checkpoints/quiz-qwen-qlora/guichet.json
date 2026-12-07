@@ -1,0 +1,8 @@
+{
+  "mode": "guichet",
+  "explication": "Les poids du modèle ne sont pas copiés ici : le modèle (environ 3 Go) tourne sur son guichet, sur un GPU Google Colab. Ce fichier indique où le trouver. Adresse et mot de passe du guichet : variables QUIZ_API_URL et QUIZ_API_KEY du .env.",
+  "modele_hugging_face": "PSEUDO_HF/quiz-qwen2.5-1.5b-fr",
+  "modele_de_base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "methode": "fine-tuning QLoRA (rang 16), adaptateur fusionné",
+  "tokenizer": "celui de Qwen2.5, inclus dans le dépôt Hugging Face du modèle"
+}

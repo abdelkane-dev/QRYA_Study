@@ -1,0 +1,12 @@
+{
+  "name": "quiz-qwen-qlora",
+  "version": "1.0.0",
+  "format": "guichet-api-v1",
+  "weights": "guichet.json",
+  "tokenizer": "guichet.json",
+  "entrypoint": "quiz_qlora.plugin:load",
+  "item_types": ["mcq", "flashcard"],
+  "language": "fr",
+  "requires": ["httpx"],
+  "description": "Qwen2.5-1.5B-Instruct spécialisé par fine-tuning QLoRA pour écrire des QCM et des cartes de révision en français. Le modèle tourne sur un guichet distant (API FastAPI sur GPU Colab) : weights et tokenizer pointent vers guichet.json, qui indique où il se trouve."
+}
