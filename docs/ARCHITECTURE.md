@@ -9,7 +9,7 @@
 ## Arborescence
 ```
 QRYA_Study/
-├─ CLAUDE.md, README.md, PROGRESS.md, .env.example, docker-compose.yml
+├─ README.md, .env.example, docker-compose.yml
 ├─ docs/
 ├─ backend/
 │  ├─ pyproject.toml / requirements*.txt, alembic.ini, alembic/
@@ -59,4 +59,4 @@ users, courses, documents, document_chunks, generations, questions, flashcards, 
 `GenerationEngine` (cf. contrat) : `api` (prompts + client HTTP + parsing JSON + validation) et `custom` (checkpoint PyTorch local). Même entrée, même sortie. `registry.py` expose `get_engine(name)`. Aucun code d'entraînement dans `backend/`.
 
 ## Statut d'honnêteté
-Chaque fonctionnalité est marquée dans `PROGRESS.md` : `fait+testé` / `fait non testé` / `à faire` / `stub`.
+Chaque fonctionnalité est suivie dans `docs/rapports/PROGRESS.md` : `fait+testé` / `fait non testé` / `à faire` / `stub`.

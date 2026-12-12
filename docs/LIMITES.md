@@ -60,7 +60,7 @@ Formats : png, jpg, jpeg, webp, mp3, wav, m4a, mp4, mov, webm (signature du fich
 - **Rien n'est déployé.** Aucune configuration de production n'a été testée.
 - **OpenAPI désactivée** en production.
 - **Licence PyMuPDF (AGPL-3.0)** : l'extraction PDF utilise PyMuPDF (`pymupdf`), sous licence AGPL ; un service web accessible à des tiers qui l'intègre doit publier son code source sous AGPL, ou acheter une licence commerciale (Artifex), ou remplacer la bibliothèque (ex. pypdf, BSD). `pymupdf4llm`/`pymupdf_layout` ne sont pas utilisés.
-- **Audit de sécurité** : en cours, voir [PROGRESS.md](../PROGRESS.md).
+- **Audit de sécurité** : voir [rapports/PROGRESS.md](rapports/PROGRESS.md) et [rapports/SECURITY_AUDIT.md](rapports/SECURITY_AUDIT.md).
 
 ## Évolutions prévues (non faites)
 
