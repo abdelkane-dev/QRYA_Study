@@ -1,76 +1,71 @@
 # QRYA Study Studio
 
-Plateforme web de révision. L'étudiant importe ses cours (PDF, TXT, DOCX, PPTX), génère des quiz, des flashcards et des résumés, puis révise et suit sa progression.
+Plateforme web de révision : l'étudiant importe ses cours (PDF, TXT, DOCX, PPTX, et médias avec Gemini), génère des quiz, des flashcards et des résumés, puis révise et suit sa progression.
 
-Projet de Master 1 Data Science, UIE (Mali).
+Projet de Master 1 Data Science, UIE (Mali) — Groupe 3.
 
-Deux moteurs de génération :
-- **API externe** (Anthropic ou fournisseur compatible OpenAI), configuré par clé dans `.env`.
-- **Modèle perso** (QRYA-GPT, PyTorch CPU), dont l'entraînement est en cours. Il n'est **pas** utilisable aujourd'hui.
+Deux moteurs de génération sélectionnables dans l'interface :
+- **IA en ligne (`api`)** : Google Gemini, Anthropic ou fournisseur compatible OpenAI (configuré dans `.env`).
+- **Modèle QRYA (`custom`)** :
+  - **Modèle entraîné (`ml/quiz_qlora/`)** : `Qwen2.5-1.5B-Instruct` spécialisé par fine-tuning QLoRA (`Lamana121/quiz-qwen2.5-1.5b-fr`, servi sur GPU Colab via guichet FastAPI + tunnel Cloudflare) pour générer des QCM et des flashcards.
+  - **Modèle PyTorch from-scratch (`ml/qrya_gpt/`)** : implémentation complète des Labs 1 à 3 (tokenizer BPE, embeddings, attention causale multi-têtes, blocs Transformer pré-LN, génération autorégressive).
 
-## État réel du projet (2 déc. 2026)
+## Structure du projet
 
-| Partie | État |
-|---|---|
-| Import et extraction de documents (PDF, TXT, DOCX, PPTX) | Fait et testé |
-| Authentification, cours, documents, isolation par utilisateur | Fait et testé (SQLite) |
-| Quiz, flashcards, résumés, correction, progression, export CSV/Anki/JSON | Fait et testé avec un faux moteur |
-| Moteur API | Fait et testé avec un faux transport. **Aucun appel à un vrai fournisseur** (pas de clé) |
-| Modèle perso | **Non entraîné pour la génération.** Le moteur est correctement indisponible |
-| Interface Next.js | Fait. Vérifiée contre un serveur factice (`dev-mock`), **pas encore contre le vrai backend** |
-| PostgreSQL | Migration prévue, **non testée** (Docker non démarré) |
-| OCR, audio, vidéo | **Non disponibles** (réponse honnête « non disponible ») |
-
-Tests : backend `pytest` (205 passés, 3 ignorés), ML `pytest ml\tests` (24 passés). Le frontend n'a pas encore de tests automatisés (vérifications : `typecheck`, `lint`, `build`).
-
-Détails : [PROGRESS.md](PROGRESS.md), limites : [docs/LIMITES.md](docs/LIMITES.md).
-
-## Démarrage rapide
-
-Il faut Python 3.13 et Node.js 22. Les commandes sont pour Windows (PowerShell ou cmd), depuis la racine du dépôt.
-
-```powershell
-# 1. Configuration (ne jamais commiter .env)
-copy .env.example .env
-
-# 2. Backend
-cd backend
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-alembic upgrade head
-uvicorn app.main:app --reload          # http://127.0.0.1:8000
-
-# 3. Frontend (autre terminal)
-cd frontend
-npm install
-npm run dev                            # http://localhost:3000
+```text
+QRYA_Study/
+├─ backend/          # API FastAPI, extraction documentaire, moteurs IA, validation, SQLite/PostgreSQL
+├─ frontend/         # Interface Next.js 16 (App Router, TypeScript, Tailwind CSS 4, proxy httpOnly)
+├─ ml/
+│  ├─ qrya_gpt/      # Modèle GPT PyTorch from-scratch (Labs 1-3)
+│  ├─ quiz_qlora/    # Plugin du modèle Qwen2.5-1.5B + QLoRA (guichet Colab)
+│  └─ checkpoints/   # Manifestes et configurations (quiz-qwen-qlora/, qrya-gpt-pretrain/)
+├─ docs/             # Architecture, installation, lancement, soutenance (GUIDE_PRESENTATION.md)
+└─ tests/e2e/        # Tests bout en bout backend + proxy frontend
 ```
 
-Pour un démarrage pas à pas, voir [docs/INSTALLATION.md](docs/INSTALLATION.md) et [docs/LANCEMENT.md](docs/LANCEMENT.md). Le parcours étudiant est dans [docs/UTILISATION.md](docs/UTILISATION.md).
+## Démarrage rapide (Git Bash / Windows)
+
+Prérequis : Python 3.13 et Node.js 22.
+
+```bash
+# 1. Configuration (une seule fois, ne jamais commiter .env)
+cp .env.example .env
+
+# 2. Backend (terminal 1)
+cd backend
+./.venv/Scripts/python.exe -m alembic upgrade head
+./.venv/Scripts/python.exe -m uvicorn app.main:app --reload --port 8080
+
+# 3. Frontend (terminal 2)
+cd frontend
+API_URL="http://127.0.0.1:8080" npm run dev
+```
+
+Ouvrir `http://localhost:3000`. Documentation interactive backend : `http://127.0.0.1:8080/docs`.
 
 ## Documentation
 
 | Document | Contenu |
 |---|---|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arborescence, endpoints, pipeline, règles |
+| [docs/GUIDE_PRESENTATION.md](docs/GUIDE_PRESENTATION.md) | **Guide complet de soutenance** : explication ligne par ligne du flux de données (entrée → sortie) selon les slides |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arborescence, endpoints, pipeline |
 | [docs/INSTALLATION.md](docs/INSTALLATION.md) | Prérequis et installation |
-| [docs/LANCEMENT.md](docs/LANCEMENT.md) | Ordre de lancement et vérifications |
+| [docs/LANCEMENT.md](docs/LANCEMENT.md) | Ordre de lancement, ports et vérifications |
 | [docs/UTILISATION.md](docs/UTILISATION.md) | Parcours étudiant |
-| [docs/MOTEUR_API.md](docs/MOTEUR_API.md) | Configurer le moteur API |
-| [docs/MODELE_PERSO.md](docs/MODELE_PERSO.md) | Brancher le modèle perso |
-| [docs/QUALITE_GENERATION.md](docs/QUALITE_GENERATION.md) | Qualité pédagogique des contenus générés (pour l'oral) |
+| [docs/MOTEUR_API.md](docs/MOTEUR_API.md) | Configurer le moteur API (Gemini, Anthropic, OpenAI) |
+| [docs/MODELE_PERSO.md](docs/MODELE_PERSO.md) | Brancher le modèle QLoRA (Colab) et le modèle `qrya_gpt` |
 | [docs/LIMITES.md](docs/LIMITES.md) | Limites connues |
-| [docs/DEMO.md](docs/DEMO.md) | Démonstration devant l'enseignant |
+| [docs/DEMO.md](docs/DEMO.md) | Scénario de démonstration devant l'enseignant |
 | [docs/diagrams/architecture.md](docs/diagrams/architecture.md) | Schéma d'architecture |
 | [docs/diagrams/pipeline.md](docs/diagrams/pipeline.md) | Schéma du pipeline |
 | [backend/app/ai/api_engine/README.md](backend/app/ai/api_engine/README.md) | Moteur API (détail) |
-| [ml/README.md](ml/README.md), [ml/PLUGIN_GUIDE.md](ml/PLUGIN_GUIDE.md) | Modèle perso (entraînement, branchement) |
+| [ml/README.md](ml/README.md), [ml/PLUGIN_GUIDE.md](ml/PLUGIN_GUIDE.md) | Modèle perso (entraînement, plugin) |
 | [frontend/README.md](frontend/README.md) | Frontend (détail) |
 
 ## Stack
 
-- Backend : Python 3.13, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, PostgreSQL (ou SQLite en local)
+- Backend : Python 3.13, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, SQLite / PostgreSQL
 - Frontend : Next.js 16, TypeScript, Tailwind CSS 4, shadcn/ui
-- ML : PyTorch (CPU)
-- Tests : pytest, ESLint, `tsc`
+- ML : PyTorch (CPU) + Qwen2.5-1.5B QLoRA (via guichet Colab)
+- Tests : pytest (backend + ML + e2e), ESLint, `tsc`

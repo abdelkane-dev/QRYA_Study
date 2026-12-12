@@ -4,28 +4,30 @@
 - Machine de dev : Windows 11, Python 3.13, Node 22, Docker, **pas de GPU** → le modèle perso est petit (≈1–10 M paramètres), entraîné sur CPU ; il ne rivalise pas avec un modèle commercial.
 - MVP prioritaire : PDF/TXT/DOCX/PPTX. OCR, audio, vidéo = architecture prévue (interfaces + stubs honnêtes qui renvoient « non disponible »), pas de faux résultats.
 - Dev : stockage local privé (`backend/storage/`, hors dossier public) derrière l'interface `FileStorage` (évolutif S3). Base : PostgreSQL (docker-compose) ; tests : SQLite via la même couche SQLAlchemy.
-- Moteur API : fournisseur configurable par `.env` (`API_ENGINE_PROVIDER`, `API_ENGINE_KEY`, `API_ENGINE_MODEL`). Anthropic et OpenAI-compatible supportés. Sans clé : moteur « indisponible », jamais simulé.
+- Moteur API : fournisseur configurable par `.env` (`API_ENGINE_PROVIDER`, `API_ENGINE_KEY`, `API_ENGINE_MODEL`). Gemini, Anthropic et OpenAI-compatible supportés. Sans clé : moteur « indisponible », jamais simulé.
 
-## Arborescence et propriétaires (un fichier = un seul agent)
+## Arborescence
 ```
 QRYA_Study/
-├─ CLAUDE.md, README.md, PROGRESS.md, .env.example, docker-compose.yml      [chef + docs-memory]
-├─ docs/                                                                    [docs-memory]
+├─ CLAUDE.md, README.md, PROGRESS.md, .env.example, docker-compose.yml
+├─ docs/
 ├─ backend/
-│  ├─ pyproject.toml / requirements.txt, alembic.ini, alembic/              [backend-core]
-│  ├─ app/main.py, core/ (config, security, db, deps), api/routes/          [backend-core]
-│  ├─ app/models/ (SQLAlchemy), schemas/ (Pydantic API), services/          [backend-core]
-│  ├─ app/storage/ (FileStorage, local)                                     [backend-core]
-│  ├─ app/contracts/generation.py  ← CONTRAT FIGÉ                           [chef]
-│  ├─ app/documents/ (extraction, cleaning, chunking, retrieval, ocr stub)  [doc-pipeline]
-│  ├─ app/ai/base.py, registry.py, validation.py                            [engine-api]
-│  ├─ app/ai/api_engine/ (client, prompts, parsing, quotas)                 [engine-api]
-│  ├─ app/ai/custom_engine/adapter.py                                       [ml-model]
-│  └─ tests/ (par domaine ; chaque agent teste son périmètre)               [propriétaire du code]
-├─ ml/qrya_gpt/ (tokenizer, model, dataset, train, generate, evaluate)      [ml-model]
-│  ml/data/, ml/checkpoints/, ml/README.md, ml/tests/                        [ml-model]
-├─ eval/ (jeu de docs de test, run_comparison.py, rapport)                  [test-runner, phase 7]
-└─ frontend/ (Next.js + TypeScript + Tailwind)                              [frontend-dev]
+│  ├─ pyproject.toml / requirements*.txt, alembic.ini, alembic/
+│  ├─ app/main.py, core/ (config, security, db, deps, rate_limit, sandbox), api/routes/
+│  ├─ app/models/ (SQLAlchemy), schemas/ (Pydantic API), services/
+│  ├─ app/storage/ (FileStorage, local)
+│  ├─ app/contracts/generation.py  ← CONTRAT FIGÉ
+│  ├─ app/documents/ (extraction, cleaning, chunking, retrieval, gemini_media, ocr stub)
+│  ├─ app/ai/base.py, registry.py, validation.py
+│  ├─ app/ai/api_engine/ (client, prompts, parsing, quotas)
+│  ├─ app/ai/custom_engine/adapter.py
+│  └─ tests/ (core, documents, ai, custom_engine)
+├─ ml/
+│  ├─ qrya_gpt/ (tokenizer, model, dataset, train, generate, evaluate — Labs 1-3)
+│  ├─ quiz_qlora/ (plugin guichet Colab Qwen2.5-1.5B + QLoRA)
+│  └─ data/, checkpoints/, scripts/, tests/
+├─ tests/e2e/ (parcours complet backend + proxy frontend)
+└─ frontend/ (Next.js + TypeScript + Tailwind)
 ```
 
 ## Pipeline

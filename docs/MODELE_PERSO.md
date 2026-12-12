@@ -1,79 +1,79 @@
-# Modèle perso (QRYA-GPT) : entraîner et brancher
+# Modèle perso (`custom`) : QLoRA sur Colab et QRYA-GPT (Labs 1–3)
 
-> **Statut : le modèle n'est pas entraîné pour la génération pédagogique.** Tant qu'aucun modèle n'est déposé, le moteur `custom` est indisponible et ne produit rien. Voir [LIMITES.md](LIMITES.md).
+La plateforme QRYA Study Studio expose deux moteurs dans `GET /api/v1/engines` :
+- **`api`** (« IA en ligne ») : Gemini, Anthropic ou fournisseur compatible OpenAI ;
+- **`custom`** (« Modèle QRYA ») : chargé dynamiquement par `backend/app/ai/custom_engine/adapter.py` via un `manifest.json` dans `ml/checkpoints/<nom>/`.
 
-Ce document explique le circuit : entraînement, dépôt, branchement, puis changement de moteur dans l'interface. Le détail technique est dans [ml/README.md](../ml/README.md) (entraînement) et [ml/PLUGIN_GUIDE.md](../ml/PLUGIN_GUIDE.md) (branchement).
+Ce dossier `ml/` contient deux volets complémentaires :
+1. **`ml/quiz_qlora/`** (modèle entraîné du coéquipier) : connecte QRYA à `Lamana121/quiz-qwen2.5-1.5b-fr` (Qwen2.5-1.5B + fine-tuning QLoRA) hébergé sur GPU Google Colab derrière un tunnel Cloudflare.
+2. **`ml/qrya_gpt/`** (implémentation PyTorch from-scratch des Labs 1–3) : tokenizer BPE niveau octet, embeddings, attention causale multi-têtes, blocs Transformer pré-LN, décodage contraint.
 
-## 1. Qui fait quoi
+---
 
-- **Le coéquipier** entraîne le modèle (étapes dans `ml/`) et produit un dossier de checkpoint.
-- **Le backend** détecte ce dossier automatiquement et l'utilise comme moteur `custom`.
-- **Aucun code d'entraînement ne se trouve dans `backend/`.**
+## 1. Utiliser le modèle QLoRA entraîné (`quiz-qwen-qlora`)
 
-## 2. Entraîner (résumé)
+### Architecture de connexion
 
-Environnement CPU, depuis la racine du dépôt (détail dans [ml/README.md](../ml/README.md)) :
-
-```powershell
-python -m venv .venv-ml
-.venv-ml\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-.venv-ml\Scripts\python -m pip install -r ml\requirements.txt
+```text
+Interface QRYA ── sélecteur : [ IA en ligne (Gemini) ]  [ Modèle QRYA (custom) ]
+                                        │                         │
+                                        ▼                         ▼
+                                 Google Gemini         ml/quiz_qlora/plugin.py
+                                                                  │ (HTTPS + X-API-Key)
+                                                                  ▼
+                                                       Guichet FastAPI (Colab GPU T4)
+                                                       Qwen2.5-1.5B + QLoRA
 ```
 
-Étapes principales :
+### Étape 1 — Allumer le guichet sur Colab
+1. Ouvrir `allumer_le_guichet.ipynb` dans Google Colab (**Exécution → Modifier le type d'exécution → GPU T4**).
+2. Exécuter les cellules 1 à 7 :
+   - la cellule 1 installe les paquets et redémarre volontairement la session ;
+   - la cellule 4 télécharge `Lamana121/quiz-qwen2.5-1.5b-fr` (~3 Go) et lance le serveur FastAPI local ;
+   - les cellules 5 et 7 affichent l'adresse publique `https://....trycloudflare.com` et la clé `quiz-2026-pfe`.
+3. Garder l'onglet Colab ouvert pendant toute la démonstration.
 
-1. `ml\scripts\build_dataset.py` : données et tokenizer.
-2. `qrya_gpt.train --stage pretrain` : pré-entraînement sur le corpus.
-3. `qrya_gpt.train --stage instruct` : adaptation pédagogique. **Cette étape écrit `manifest.json` à la fin.**
-4. `qrya_gpt.evaluate` : évaluation, rapports dans `ml/reports/`.
+### Étape 2 — Configurer `.env` à la racine
+```env
+QRYA_CUSTOM_MODEL_DIR=../ml/checkpoints/quiz-qwen-qlora
+QUIZ_API_URL=https://ton-adresse.trycloudflare.com
+QUIZ_API_KEY=quiz-2026-pfe
+# QUIZ_API_DELAI=120
+```
+- `QRYA_CUSTOM_MODEL_DIR` est lu depuis `backend/` (d'où `../`).
+- `QUIZ_API_URL` change à chaque redémarrage de Colab ; redémarrer `uvicorn` après chaque modification.
 
-## 3. Dépôt du modèle
+### Étape 3 — Vérifier le branchement et tester
+```bash
+# Depuis la racine (Git Bash)
+QUIZ_API_URL="https://ton-adresse.trycloudflare.com" QUIZ_API_KEY="quiz-2026-pfe" \
+  ./backend/.venv/Scripts/python.exe ml/scripts/check_plugin.py --model-dir ml/checkpoints/quiz-qwen-qlora
 
-Le backend cherche `ml/checkpoints/<nom>/manifest.json`. Pour forcer un dossier précis, définir `QRYA_CUSTOM_MODEL_DIR`.
-
-Autres variables reconnues par le code :
-
-| Variable | Rôle |
-|---|---|
-| `QRYA_ML_DIR` | Dossier `ml/` (défaut : `<dépôt>/ml`) |
-| `QRYA_CUSTOM_MODEL_DIR` | Dossier du modèle à utiliser |
-
-> `.env.example` contient une ligne `QRYA_CUSTOM_CHECKPOINT` : **aucun code ne la lit**. Utilisez `QRYA_CUSTOM_MODEL_DIR`.
-
-## 4. Vérifier le branchement
-
-```powershell
-.venv-ml\Scripts\python ml\scripts\check_plugin.py
+# Tests unitaires (sans réseau, guichet simulé)
+cd backend && ./.venv/Scripts/python.exe -m pytest tests/custom_engine -q
 ```
 
-Le script affiche `[OK]` ou `[ERREUR]` pour chaque étape (manifest, fichiers, point d'entrée, dépendances, génération réelle validée par le contrat). Il termine par `CONFORME` (code 0) ou `NON CONFORME` (code 1).
+### Capacités et limites de `quiz-qwen-qlora`
+- **Types gérés** : `mcq` (QCM à 4 options, 1 bonne réponse) et `flashcard` (recto/verso).
+- **Types non gérés** : `true_false`, `open`, `summary` (refus propre par l'interface).
+- **Volume conseillé** : **5 à 8 éléments max** par génération (~10–15 s/élément ; le proxy frontend coupe à 180 s).
+- **Explications** : si le modèle n'en renvoie pas, le plugin complète avec un texte factuel minimal exigé par le contrat, sans jamais inventer de question ni de réponse.
 
-Aujourd'hui, il affiche « NON CONFORME — aucun modèle déposé », ce qui est le résultat attendu.
+---
 
-## 5. Brancher dans le backend
+## 2. Le modèle PyTorch from-scratch (`ml/qrya_gpt/`, Labs 1–3)
 
-1. Redémarrer le backend.
-2. Vérifier : `GET /api/v1/engines` doit montrer `custom` disponible, avec `model = nom@version`.
-3. Dans l'interface, le moteur `custom` devient sélectionnable dans la barre du haut. Aucun changement de code n'est nécessaire.
+Détails d'entraînement et de benchmark dans [ml/README.md](../ml/README.md) et contrat de plugin dans [ml/PLUGIN_GUIDE.md](../ml/PLUGIN_GUIDE.md).
 
-Les tests de l'adaptateur se lancent avec :
-
-```powershell
-cd backend
-..\.venv-ml\Scripts\python -m pytest tests\custom_engine -q
+```bash
+# Tests unitaires ML (tokenizer, modèle, génération contrainte, entraînement)
+./.venv-ml/Scripts/python.exe -m pytest ml/tests -q
 ```
 
-Le contrat du manifest et du format de sortie est décrit dans [PLUGIN_GUIDE.md](../ml/PLUGIN_GUIDE.md).
+---
 
-## 6. Changer de moteur en un clic
+## 3. Alterner entre les deux moteurs dans l'interface
 
-C'est le même mécanisme pour les deux moteurs :
-
-1. **Barre du haut** : le sélecteur de moteur est toujours visible.
-2. **Données** : il lit `GET /api/v1/engines` toutes les 60 secondes.
-3. **Moteur indisponible** : il reste visible, grisé, avec sa raison au survol. Il ne peut pas être choisi.
-4. **Choix mémorisé** : le choix est gardé dans le `localStorage` du navigateur.
-5. **Assistant** : ce choix est le moteur par défaut de l'assistant de génération. On peut le changer pour une génération précise.
-6. **Côté serveur** : `POST /api/v1/generations` reçoit `engine: "api"` ou `"custom"`. Si le moteur est indisponible, la réponse est `409 engine_unavailable` avec le motif.
-
-Le moteur `custom` n'apparaîtra donc comme utilisable qu'une fois un modèle valide déposé.
+1. Le sélecteur en haut à droite interroge `GET /api/v1/engines` toutes les 60 s et mémorise le choix dans `localStorage`.
+2. Chaque moteur indisponible reste visible mais grisé avec la raison exacte au survol.
+3. `POST /api/v1/generations` reçoit `engine: "api"` ou `"custom"`, applique la même validation (`backend/app/ai/validation.py`) et enregistre les résultats dans la même base : on peut ainsi générer deux quiz sur le même cours (un avec Gemini, un avec QLoRA) et les comparer dans l'historique.
