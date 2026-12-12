@@ -61,7 +61,7 @@ cd backend; ..\.venv-ml\Scripts\python -m pytest tests\custom_engine -q   # 16 t
 Couvrent : aller-retour du tokenizer (accents, emoji), jetons spéciaux non interprétés dans un texte non fiable, forme des tenseurs, masque causal (pas de fuite du futur), équivalence attention explicite/fusionnée, weight tying, masque de perte, surapprentissage d'un mini-lot (la perte baisse), planning du taux d'apprentissage, sauvegarde/rechargement de checkpoint, grammaire des sorties, adaptateur (sans modèle = indisponible, manifest invalide = erreur claire, plugin valide/invalide).
 
 ## Distinction honnête
-1. **Architecture GPT construite** : oui, complète et testée (concepts des labs 1–3 réécrits proprement).
+1. **Architecture GPT construite** : oui, complète et testée (tokenizer BPE, attention causale, blocs Transformer pré-LN).
 2. **Entraînement effectif** : seulement un essai de pré-entraînement de 400 pas (chiffres ci-dessus). Aucun modèle capable de générer des quiz n'a été entraîné.
 3. **Adaptation à la génération pédagogique** : données, perte masquée, décodage structuré et évaluation sont prêts, **mais non exécutés à terme**.
 

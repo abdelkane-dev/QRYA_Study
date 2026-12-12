@@ -23,11 +23,16 @@ QRYA_Study/
 │  ├─ app/ai/custom_engine/adapter.py
 │  └─ tests/ (core, documents, ai, custom_engine)
 ├─ ml/
-│  ├─ qrya_gpt/ (tokenizer, model, dataset, train, generate, evaluate — Labs 1-3)
-│  ├─ quiz_qlora/ (plugin guichet Colab Qwen2.5-1.5B + QLoRA)
-│  └─ data/, checkpoints/, scripts/, tests/
+│  ├─ quiz_qlora/ (plugin.py : connecteur vers le modèle entraîné Qwen2.5-1.5B + QLoRA sur Colab)
+│  ├─ checkpoints/quiz-qwen-qlora/ (manifest.json, guichet.json du modèle entraîné)
+│  ├─ qrya_gpt/ (tokenizer.py, model.py, dataset.py, train.py, generate.py, evaluate.py — GPT PyTorch)
+│  ├─ checkpoints/qrya-gpt-pretrain/ (config.json, metrics.json de l'essai de pré-entraînement CPU)
+│  └─ data/, scripts/ (build_dataset.py, check_plugin.py, compare_engines.py), tests/
 ├─ tests/e2e/ (parcours complet backend + proxy frontend)
-└─ frontend/ (Next.js + TypeScript + Tailwind)
+└─ frontend/
+   ├─ src/app/ (pages Next.js App Router, routes /api/auth/*, proxy /api/proxy/*)
+   ├─ src/components/ (interface, graphiques, quiz, flashcards, sélecteur de moteur)
+   └─ src/lib/ (client API typé, gestion cache et préférence moteur)
 ```
 
 ## Pipeline

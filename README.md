@@ -5,23 +5,35 @@ Plateforme web de révision : l'étudiant importe ses cours (PDF, TXT, DOCX, PPT
 Projet de Master 1 Data Science, UIE (Mali) — Groupe 3.
 
 Deux moteurs de génération sélectionnables dans l'interface :
-- **IA en ligne (`api`)** : Google Gemini, Anthropic ou fournisseur compatible OpenAI (configuré dans `.env`).
-- **Modèle QRYA (`custom`)** :
-  - **Modèle entraîné (`ml/quiz_qlora/`)** : `Qwen2.5-1.5B-Instruct` spécialisé par fine-tuning QLoRA (`Lamana121/quiz-qwen2.5-1.5b-fr`, servi sur GPU Colab via guichet FastAPI + tunnel Cloudflare) pour générer des QCM et des flashcards.
-  - **Modèle PyTorch from-scratch (`ml/qrya_gpt/`)** : implémentation complète des Labs 1 à 3 (tokenizer BPE, embeddings, attention causale multi-têtes, blocs Transformer pré-LN, génération autorégressive).
+- **IA en ligne (`api`)** — dossier `backend/app/ai/api_engine/` (`engine.py`, `client.py`, `prompts.py`, `parsing.py`) : appelle Google Gemini, Anthropic ou un fournisseur compatible OpenAI (réglé dans `.env`).
+- **Modèle QRYA entraîné (`custom`)** :
+  - **Modèle Qwen2.5-1.5B + QLoRA (actif)** — code dans `ml/quiz_qlora/plugin.py`, fiche dans `ml/checkpoints/quiz-qwen-qlora/` (`manifest.json`, `guichet.json`), chargé par `backend/app/ai/custom_engine/adapter.py`. Il interroge `Lamana121/quiz-qwen2.5-1.5b-fr` sur GPU Colab pour générer QCM et flashcards.
+  - **Modèle GPT PyTorch from-scratch (architecture complète)** — code dans `ml/qrya_gpt/` (`tokenizer.py`, `model.py`, `dataset.py`, `train.py`, `generate.py`, `evaluate.py`), essai de pré-entraînement dans `ml/checkpoints/qrya-gpt-pretrain/`.
 
-## Structure du projet
+## Carte complète des dossiers et fichiers
 
 ```text
 QRYA_Study/
-├─ backend/          # API FastAPI, extraction documentaire, moteurs IA, validation, SQLite/PostgreSQL
-├─ frontend/         # Interface Next.js 16 (App Router, TypeScript, Tailwind CSS 4, proxy httpOnly)
+├─ backend/
+│  ├─ app/main.py                     # Point d'entrée FastAPI
+│  ├─ app/api/routes/                 # Endpoints (auth, courses, documents, generations, stats)
+│  ├─ app/core/                       # Config, sécurité Argon2/JWT, base SQLite/PostgreSQL, sandbox
+│  ├─ app/documents/                  # Extraction (PDF, DOCX, PPTX, TXT, médias), nettoyage, découpage, BM25
+│  ├─ app/ai/api_engine/              # Moteur API en ligne (Gemini / Anthropic / OpenAI)
+│  ├─ app/ai/custom_engine/adapter.py # Chargeur générique des modèles du dossier ml/
+│  ├─ app/ai/validation.py            # Contrôle qualité commun aux deux moteurs
+│  └─ app/services/                   # Logique métier (documents, génération, correction quiz, export)
+├─ frontend/
+│  ├─ src/app/                        # Pages Next.js 16 + proxy /api/proxy/* + routes auth httpOnly
+│  └─ src/components/                 # Composants UI (lecteur quiz, flashcards, graphiques, sélecteur moteur)
 ├─ ml/
-│  ├─ qrya_gpt/      # Modèle GPT PyTorch from-scratch (Labs 1-3)
-│  ├─ quiz_qlora/    # Plugin du modèle Qwen2.5-1.5B + QLoRA (guichet Colab)
-│  └─ checkpoints/   # Manifestes et configurations (quiz-qwen-qlora/, qrya-gpt-pretrain/)
-├─ docs/             # Architecture, installation, lancement, soutenance (GUIDE_PRESENTATION.md)
-└─ tests/e2e/        # Tests bout en bout backend + proxy frontend
+│  ├─ quiz_qlora/plugin.py            # Connecteur vers le modèle entraîné Qwen2.5-1.5B + QLoRA (Colab)
+│  ├─ checkpoints/quiz-qwen-qlora/    # manifest.json + guichet.json du modèle entraîné
+│  ├─ qrya_gpt/                       # Architecture GPT complète en PyTorch (tokenizer BPE, attention, Transformer)
+│  ├─ checkpoints/qrya-gpt-pretrain/  # Essai de pré-entraînement CPU
+│  └─ scripts/                        # build_dataset.py, check_plugin.py, compare_engines.py
+├─ docs/                              # Documentation et guide de soutenance (GUIDE_PRESENTATION.md)
+└─ tests/e2e/                         # Tests bout en bout backend + proxy frontend
 ```
 
 ## Démarrage rapide (Git Bash / Windows)

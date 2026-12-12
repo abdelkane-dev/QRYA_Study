@@ -1,4 +1,4 @@
-"""GPT décodeur (architecture du lab 3, réécrite proprement).
+"""GPT décodeur (architecture Transformer autorégressive).
 
 Flux : identifiants -> plongements de jetons + plongements de position -> dropout
        -> N blocs Transformer (pré-LayerNorm) -> LayerNorm finale -> tête linéaire (logits).
@@ -7,7 +7,7 @@ Bloc Transformer :
     x = x + Dropout(Attention(LayerNorm(x)))      # connexion résiduelle 1
     x = x + Dropout(FeedForward(LayerNorm(x)))    # connexion résiduelle 2
 
-Attention (lab 2) : score = requête·clé / sqrt(d_tête), masque causal (un jeton ne voit
+Attention : score = requête·clé / sqrt(d_tête), masque causal (un jeton ne voit
 pas le futur), softmax -> poids dont la somme vaut 1, vecteur de contexte = somme pondérée
 des valeurs. Multi-têtes : plusieurs attentions en parallèle sur des sous-espaces.
 """
@@ -24,7 +24,7 @@ from .config import GPTConfig
 
 class LayerNorm(nn.Module):
     """Normalisation de couche : moyenne 0, variance 1 sur la dernière dimension,
-    puis échelle et décalage appris (même formule que le lab 3)."""
+    puis échelle et décalage appris."""
 
     def __init__(self, emb_dim: int, eps: float = 1e-5) -> None:
         super().__init__()
@@ -68,7 +68,7 @@ class CausalMultiHeadAttention(nn.Module):
         v = self.W_value(x).view(b, t, self.n_heads, self.head_dim).transpose(1, 2)
 
         if return_weights or not self.use_fused:
-            # Chemin explicite (pédagogique, identique au lab 2/3)
+            # Chemin explicite (identique à la formule mathématique de référence)
             scores = (q @ k.transpose(-2, -1)) / math.sqrt(self.head_dim)  # (b, h, t, t)
             scores = scores.masked_fill(self.mask[:t, :t], float("-inf"))
             weights = torch.softmax(scores, dim=-1)

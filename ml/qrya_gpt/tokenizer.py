@@ -1,10 +1,10 @@
 """Tokenizer BPE au niveau octet, écrit from scratch.
 
-Idée (lab 1) : un texte devient une suite d'identifiants entiers (encodage) et inversement
-(décodage). Au lieu d'un vocabulaire de mots (qui échoue sur un mot inconnu, cf.
-SimpleTokenizerV1/V2 du lab), on part des 256 octets UTF-8 : tout texte est encodable,
+Idée : un texte devient une suite d'identifiants entiers (encodage) et inversement
+(décodage). Au lieu d'un vocabulaire de mots (qui échoue sur un mot inconnu),
+on part des 256 octets UTF-8 : tout texte est encodable,
 sans jeton <unk>. L'algorithme BPE fusionne ensuite les paires d'octets les plus fréquentes
-du corpus pour obtenir des sous-mots (comme le tokenizer GPT-2 de tiktoken).
+du corpus pour obtenir des sous-mots (comme le tokenizer GPT-2).
 
 Disposition du vocabulaire :
     [0, S)            jetons spéciaux (<pad>, <bos>, <eos>, marqueurs de format)

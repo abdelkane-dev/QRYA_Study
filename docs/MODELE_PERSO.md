@@ -1,12 +1,12 @@
-# Modèle perso (`custom`) : QLoRA sur Colab et QRYA-GPT (Labs 1–3)
+# Modèle perso (`custom`) : modèle entraîné QLoRA et modèle GPT PyTorch
 
 La plateforme QRYA Study Studio expose deux moteurs dans `GET /api/v1/engines` :
 - **`api`** (« IA en ligne ») : Gemini, Anthropic ou fournisseur compatible OpenAI ;
 - **`custom`** (« Modèle QRYA ») : chargé dynamiquement par `backend/app/ai/custom_engine/adapter.py` via un `manifest.json` dans `ml/checkpoints/<nom>/`.
 
 Ce dossier `ml/` contient deux volets complémentaires :
-1. **`ml/quiz_qlora/`** (modèle entraîné du coéquipier) : connecte QRYA à `Lamana121/quiz-qwen2.5-1.5b-fr` (Qwen2.5-1.5B + fine-tuning QLoRA) hébergé sur GPU Google Colab derrière un tunnel Cloudflare.
-2. **`ml/qrya_gpt/`** (implémentation PyTorch from-scratch des Labs 1–3) : tokenizer BPE niveau octet, embeddings, attention causale multi-têtes, blocs Transformer pré-LN, décodage contraint.
+1. **`ml/quiz_qlora/plugin.py` + `ml/checkpoints/quiz-qwen-qlora/`** (**modèle entraîné du coéquipier**, actif) : connecte QRYA à `Lamana121/quiz-qwen2.5-1.5b-fr` (Qwen2.5-1.5B + fine-tuning QLoRA) hébergé sur GPU Google Colab derrière un tunnel Cloudflare.
+2. **`ml/qrya_gpt/`** (**modèle GPT PyTorch from-scratch**) : `tokenizer.py` (BPE niveau octet), `model.py` (embeddings, attention causale multi-têtes, blocs Transformer pré-LN), `train.py` et `generate.py` (décodage contraint). Essai de pré-entraînement dans `ml/checkpoints/qrya-gpt-pretrain/`.
 
 ---
 
@@ -61,7 +61,7 @@ cd backend && ./.venv/Scripts/python.exe -m pytest tests/custom_engine -q
 
 ---
 
-## 2. Le modèle PyTorch from-scratch (`ml/qrya_gpt/`, Labs 1–3)
+## 2. Le modèle PyTorch from-scratch (`ml/qrya_gpt/`)
 
 Détails d'entraînement et de benchmark dans [ml/README.md](../ml/README.md) et contrat de plugin dans [ml/PLUGIN_GUIDE.md](../ml/PLUGIN_GUIDE.md).
 

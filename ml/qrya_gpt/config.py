@@ -1,4 +1,4 @@
-"""Configuration du modèle GPT (inspirée de GPT_CONFIG_124M du lab 3, réduite pour le CPU)."""
+"""Configuration du modèle GPT (dimensionnée pour l'entraînement sur CPU)."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, replace

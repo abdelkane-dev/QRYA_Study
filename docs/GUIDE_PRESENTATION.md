@@ -1,136 +1,100 @@
 # Guide simple pour ta soutenance (de l'entrée à la sortie)
 
-Ce document suit **exactement les 8 étapes de tes deux schémas**. Pas de mots compliqués : pour chaque étape, tu as **ce que fait le code**, **un exemple concret**, **le fichier à montrer** et **la phrase prête à dire au prof**.
+Ce document suit **les 8 étapes de tes deux schémas**, en français simple, avec **le nom exact des dossiers et fichiers** à montrer au professeur.
 
 ---
 
-## L'idée générale en 15 secondes (avant de commencer)
+## Où se trouve quoi dans le projet ?
 
-> « QRYA Study Studio transforme un cours (PDF, Word, PowerPoint, texte) en quiz, flashcards et résumés. Le code nettoie et découpe le cours en morceaux, puis l'envoie au choix soit à une **IA en ligne (Gemini)**, soit au **modèle QLoRA qu'on a entraîné**, avant de vérifier automatiquement les questions et de corriger l'étudiant sur le serveur. »
+| Rôle | Dossier et fichiers principaux |
+|---|---|
+| **Site web (Interface utilisateur)** | `frontend/src/app/` (pages Next.js + proxy sécurisé) et `frontend/src/components/` |
+| **Serveur principal (API & logique)** | `backend/app/main.py`, `backend/app/api/routes/`, `backend/app/services/` |
+| **Lecture et nettoyage des fichiers** | `backend/app/documents/` (`processing.py`, `extraction/`, `cleaning.py`, `chunking.py`, `retrieval.py`) |
+| **Modèle 1 : IA en ligne (`api` — Gemini)** | `backend/app/ai/api_engine/` (`config.py`, `prompts.py`, `client.py`, `parsing.py`, `engine.py`, `quotas.py`) |
+| **Modèle 2 : Modèle entraîné (`custom` — QLoRA)** | `ml/quiz_qlora/plugin.py` (connecteur Colab) + `ml/checkpoints/quiz-qwen-qlora/` (`manifest.json`, `guichet.json`), chargé par `backend/app/ai/custom_engine/adapter.py` |
+| **Modèle GPT PyTorch from-scratch** | `ml/qrya_gpt/` (`tokenizer.py`, `model.py`, `dataset.py`, `train.py`, `generate.py`) + essai CPU dans `ml/checkpoints/qrya-gpt-pretrain/` |
+| **Contrôle qualité des questions** | `backend/app/ai/validation.py` |
+| **Tests automatisés et comparaison** | `backend/tests/`, `ml/tests/`, `tests/e2e/`, `ml/scripts/compare_engines.py` |
 
 ---
 
 ## Le trajet d'une donnée, étape par étape
 
-On prend l'exemple de ton schéma :
-> *« L'intelligence artificielle permet aux machines d'apprendre et de prendre des décisions. »*
-
----
+Exemple concret : *« L'intelligence artificielle permet aux machines d'apprendre et de prendre des décisions. »*
 
 ### Étape 1 — L'étudiant envoie son cours (Import)
+- **Ce qui se passe** : l'utilisateur dépose un fichier sur le site. Le serveur vérifie son vrai format (signature binaire, pas juste l'extension) et sa taille (20 Mo max pour les documents, 14 Mo pour les médias), puis le range dans le dossier privé `backend/storage/`.
+- **Entrée → Sortie** : fichier `cours.pdf` → stocké en privé + fiche créée en base (`status = "uploaded"`).
+- **Fichier à montrer** : `backend/app/services/document_service.py` (`create_document`) et `backend/app/services/upload_validation.py`.
 
-- **Ce qui se passe** : l'étudiant glisse son fichier sur le site. Avant de l'accepter, le serveur vérifie son vrai format (pas juste le nom `.pdf` ou `.docx`), sa taille max (20 Mo), et l'enregistre dans un dossier privé (`backend/storage/`).
-- **Entrée → Sortie** : un fichier `cours.pdf` → enregistré en privé + une ligne dans la base avec le statut `uploaded`.
-- **Fichier à montrer** : `backend/app/services/document_service.py` (fonction `create_document`).
-- **Ce que tu dis au prof** :
-  > *« Quand l'étudiant dépose un fichier, on ne lui fait pas confiance aveuglément : on vérifie sa vraie signature binaire et sa taille, on le range dans un dossier privé, et on crée une fiche en base de données. »*
+### Étape 2 — Extraction, nettoyage et découpage (Prétraitement)
+- **Ce qui se passe** : dans un sous-processus isolé (`backend/app/core/sandbox.py`), `process_file()` fait 3 étapes :
+  1. **Extraction** (`backend/app/documents/extraction/`) : lit le texte des `.pdf`, `.docx`, `.pptx`, `.txt` (et via `gemini_media.py` pour images, audio, vidéo et PDF scannés si Gemini est configuré).
+  2. **Nettoyage** (`cleaning.py`) : normalise les caractères, retire les numéros de page et les en-têtes/pieds répétés, recolle les mots coupés.
+  3. **Découpage** (`chunking.py`) : coupe en morceaux d'environ **800 caractères** avec un recouvrement de **100 caractères** pour garder le contexte.
+- **Entrée → Sortie** : document brut → liste de morceaux propres en base (`document_chunks`, `status = "ready"`).
+- **Fichier à montrer** : `backend/app/documents/processing.py` (`process_file`).
 
----
+### Étape 3 — Tokenisation (Texte → Nombres)
+- **Ce qui se passe** : un modèle de langage ne lit que des nombres. Le tokenizer découpe la phrase en sous-mots (**tokens**) et associe un **identifiant entier** à chacun. Notre tokenizer BPE part des **256 octets UTF-8**, donc aucun mot ni accent français n'est jamais « inconnu ».
+- **Entrée → Sortie** : `"L'intelligence artificielle..."` → `["L'", "intelligence", "artificielle", ...]` → `[101, 3527, 873, ...]`.
+- **Fichier à montrer** : `ml/qrya_gpt/tokenizer.py` (`BPETokenizer.train` et `encode`).
 
-### Étape 2 — Le code lit, nettoie et découpe le cours (Prétraitement)
+### Étape 4 — Embeddings (Nombres → Vecteurs de sens)
+- **Ce qui se passe** : chaque identifiant entier est converti en un **vecteur numérique** qui représente son sens (`tok_emb`), auquel on ajoute un vecteur qui indique **la position du mot dans la phrase** (`pos_emb`).
+- **Entrée → Sortie** : `[101, 3527, 873]` → vecteurs `[0.12, -0.03, ...]` + position.
+- **Fichier à montrer** : `ml/qrya_gpt/model.py` (`GPTModel.tok_emb` et `GPTModel.pos_emb`).
 
-- **Ce qui se passe** : en arrière-plan (dans un processus séparé pour ne pas bloquer le site), le code fait 3 choses dans l'ordre :
-  1. **Extraire** le texte brut du PDF, Word, PowerPoint ou TXT.
-  2. **Nettoyer** les caractères bizarres, les numéros de page et les en-têtes répétés sur toutes les pages.
-  3. **Découper** le texte en petits morceaux d'environ **800 caractères** (avec un petit recouvrement de **100 caractères** entre deux morceaux pour ne pas couper une idée en deux).
-- **Entrée → Sortie** : un gros fichier PDF → une liste de petits morceaux propres enregistrés en base (`status = "ready"`).
-- **Fichier à montrer** : `backend/app/documents/processing.py` (fonction `process_file`, qui appelle `extract` → `clean_document` → `chunk_document`).
-- **Ce que tu dis au prof** :
-  > *« Un cours entier est trop long pour un modèle d'IA. Donc notre fonction `process_file` extrait le texte, enlève les numéros de page et les répétitions, puis le découpe en morceaux de 800 caractères prêts pour l'IA. »*
+### Étape 5 — Mécanisme d'Attention (Comprendre les liens entre mots)
+- **Ce qui se passe** : chaque mot regarde les mots précédents pour comprendre le contexte. Le modèle calcule des scores entre mots (Requête × Clé), **masque les mots du futur** (masque causal) pour ne pas tricher, transforme les scores en probabilités (`softmax`) et combine les valeurs (`V`).
+- **Entrée → Sortie** : vecteurs isolés → vecteurs enrichis par le contexte de la phrase.
+- **Fichier à montrer** : `ml/qrya_gpt/model.py` (`CausalMultiHeadAttention.forward`).
 
----
+### Étape 6 — Blocs Transformer & Architecture GPT
+- **Ce qui se passe** : les vecteurs traversent plusieurs blocs identiques empilés (`TransformerBlock`). Chaque bloc enchaîne : normalisation (`LayerNorm`) → attention → connexion résiduelle → normalisation → réseau `FeedForward` (`GELU`) → connexion résiduelle. La couche finale donne un score pour chaque mot possible du vocabulaire.
+- **Entrée → Sortie** : vecteurs de contexte → scores (probabilités) du prochain token.
+- **Fichier à montrer** : `ml/qrya_gpt/model.py` (`TransformerBlock` et `GPTModel`).
 
-### Étape 3 — Découper en morceaux de mots et transformer en chiffres (Tokenisation — Lab 1)
+### Étape 7 — Génération et choix entre les deux moteurs
+- **Sélection des passages** : `Bm25Retriever` (`backend/app/documents/retrieval.py`) choisit les passages les plus pertinents du cours dans la limite de caractères autorisée.
+- **Les deux moteurs interchangeables** (`backend/app/ai/registry.py`) :
+  - **IA en ligne (`api`)** : `backend/app/ai/api_engine/engine.py` envoie le texte (protégé contre l'injection de prompt) à **Google Gemini**.
+  - **Modèle entraîné (`custom`)** : `backend/app/ai/custom_engine/adapter.py` charge `ml/quiz_qlora/plugin.py`, qui envoie le passage au modèle **Qwen2.5-1.5B + QLoRA** (`Lamana121/quiz-qwen2.5-1.5b-fr`) tournant sur GPU Colab.
+- **Contrôle qualité commun** : `validate_result()` (`backend/app/ai/validation.py`) vérifie le format, supprime les doublons et vérifie que chaque source citée vient bien du cours.
 
-*(À partir d'ici jusqu'à l'étape 6, tu expliques comment fonctionne le modèle de langage avec le code PyTorch qu'on a écrit dans `ml/qrya_gpt/`.)*
-
-- **Ce qui se passe** : un modèle ne comprend pas les lettres, il ne comprend que les **nombres**. Le tokenizer découpe la phrase en petits bouts de mots (**tokens**) et associe un **numéro (ID)** à chacun grâce à un dictionnaire appris (méthode BPE, qui part des 256 octets donc aucun mot n'est jamais inconnu).
-- **Entrée → Sortie** :
-  - Entrée : `"L'intelligence artificielle..."`
-  - Tokens : `["L'", "intelligence", "artificielle", ...]`
-  - IDs (entiers) : `[101, 3527, 873, ...]`
-- **Fichier à montrer** : `ml/qrya_gpt/tokenizer.py` (classe `BPETokenizer`, méthodes `train` et `encode`).
-- **Ce que tu dis au prof** :
-  > *« Comme dans le Lab 1, notre `BPETokenizer` découpe la phrase en sous-mots et remplace chaque morceau par un identifiant numérique entier. Comme on part des 256 octets, même les accents français passent sans erreur. »*
-
----
-
-### Étape 4 — Donner du sens aux numéros (Embeddings)
-
-- **Ce qui se passe** : un simple numéro (`3527`) ne dit pas si deux mots se ressemblent. Le modèle transforme donc chaque numéro en une **liste de nombres décimaux** (un **vecteur**), et ajoute un deuxième vecteur qui indique **la position du mot dans la phrase** (1er mot, 2e mot...).
-- **Entrée → Sortie** :
-  - Entrée : IDs `[101, 3527, 873]`
-  - Sortie : un vecteur pour chaque mot, ex. `[0.12, -0.03, ...]` + sa position.
-- **Fichier à montrer** : `ml/qrya_gpt/model.py` (dans `GPTModel` : `self.tok_emb` + `self.pos_emb`).
-- **Ce que tu dis au prof** :
-  > *« Chaque identifiant devient un vecteur numérique grâce à `tok_emb`, auquel on ajoute `pos_emb` pour que le modèle sache dans quel ordre arrivent les mots. »*
+### Étape 8 — Résultat final, Correction & Suivi
+- **Quiz et correction** : pendant le quiz, les bonnes réponses sont cachées côté serveur (`hide_answers=true`). À la validation, `submit_attempt()` (`backend/app/services/quiz_service.py`) corrige sur le serveur, calcule la note sur 100 et met à jour les statistiques (`stats_service.py`).
+- **Export** : `export_service.py` permet d'exporter en CSV, Anki ou JSON.
 
 ---
 
-### Étape 5 — Repérer les mots importants entre eux (Attention — Lab 2)
+## Comparaison réelle des 2 modèles (par type de fichier et de sortie)
 
-- **Ce qui se passe** : chaque mot regarde les mots qui le précèdent pour comprendre le contexte (par exemple, relier *« machines »* à *« apprendre »* et *« décisions »*).
-  - Le modèle calcule un **score** entre les mots (produit scalaire Requête × Clé),
-  - **Cache les mots du futur** (masque triangulaire à `-inf` pour que le modèle ne triche pas en lisant la suite),
-  - Applique `softmax` pour transformer les scores en pourcentages (somme = 100 %),
-  - Mélange les vecteurs selon ces pourcentages.
-- **Entrée → Sortie** : des vecteurs isolés → des vecteurs **enrichis par le contexte** de la phrase.
-- **Fichier à montrer** : `ml/qrya_gpt/model.py` (classe `CausalMultiHeadAttention`, méthode `forward`).
-- **Ce que tu dis au prof** :
-  > *« Dans `CausalMultiHeadAttention`, on calcule qui est relié à qui avec Q, K et V. On met un masque causal pour bloquer les mots futurs, et softmax donne le poids de chaque mot précédent. »*
+### 1. Capacités par type de fichier et de sortie (d'après le code)
 
----
+| Critère | IA en ligne (`api` — Gemini) `backend/app/ai/api_engine/` | Modèle entraîné (`custom` — QLoRA) `ml/quiz_qlora/` |
+|---|---|---|
+| **Fichiers `.txt`, `.pdf` (texte), `.docx`, `.pptx`** | **100 %** (extraction `backend/app/documents/`) | **100 %** (même extraction texte avant appel) |
+| **Images, Audio, Vidéo, PDF scannés** | **Supporté** (via `gemini_media.py` si clé Gemini active) | **0 %** (accepte uniquement du texte extrait) |
+| **Types de sorties générées** | **100 % (5/5)** : QCM, Vrai/Faux, Ouvertes, Flashcards, Résumé | **40 % (2/5)** : QCM (`mcq`) et Flashcards (`flashcard`) uniquement |
 
-### Étape 6 — Passer dans les couches du modèle (Transformer Block — Lab 3)
+### 2. Mesure réelle sur fichiers de test (`ml/scripts/compare_engines.py --count 2`)
 
-- **Ce qui se passe** : le texte traverse plusieurs **blocs Transformer** empilés les uns après les autres. Chaque bloc fait toujours la même boucle :
-  1. `LayerNorm` (remet les nombres à une échelle stable),
-  2. `Attention` (comprendre les liens entre mots),
-  3. `Add` (garde l'information d'origine grâce à la connexion résiduelle),
-  4. `LayerNorm` puis `FeedForward` (petit réseau de neurones avec activation `GELU` pour réfléchir sur chaque mot),
-  5. `Add` (garde encore l'information précédente).
-- **Entrée → Sortie** : les vecteurs passent de bloc en bloc et deviennent à la fin un **score pour chaque mot possible du vocabulaire** (`out_head`).
-- **Fichier à montrer** : `ml/qrya_gpt/model.py` (classe `TransformerBlock` et `GPTModel`).
-- **Ce que tu dis au prof** :
-  > *« Chaque `TransformerBlock` enchaîne normalisation, attention, connexion résiduelle, réseau FeedForward avec GELU, puis encore résiduelle. À la fin, la tête linéaire donne un score pour chaque mot du dictionnaire. »*
+Mesure effectuée en conditions réelles avec le pipeline complet (`process_file` → moteur → `validate_result`) sur 4 fichiers créés (`.txt`, `.pdf`, `.docx`, `.pptx`), en demandant 2 QCM et 2 Flashcards par fichier (16 éléments demandés par moteur) :
 
----
+| Type de fichier | Extraction | Gemini (`api` — `gemini-3.5-flash-lite`) | QLoRA (`custom` — `quiz-qwen-qlora`) |
+|---|---|---|---|
+| **`.txt`** (799 car.) | **100,0 %** | QCM : **100,0 %** (2/2 en 2,6 s) · Flashcards : **100,0 %** (2/2 en 9,8 s) | *Non mesuré (guichet Colab éteint : `QUIZ_API_URL` vide)* |
+| **`.pdf`** (796 car.) | **100,0 %** | QCM : **100,0 %** (2/2 en 16,1 s) · Flashcards : **100,0 %** (2/2 en 1,4 s) | *Non mesuré (guichet Colab éteint)* |
+| **`.docx`** (899 car.) | **100,0 %** | QCM : **100,0 %** (2/2 en 1,8 s) · Flashcards : **100,0 %** (2/2 en 1,6 s) | *Non mesuré (guichet Colab éteint)* |
+| **`.pptx`** (837 car.) | **100,0 %** | QCM : **100,0 %** (2/2 en 1,8 s) · Flashcards : **100,0 %** (2/2 en 1,4 s) | *Non mesuré (guichet Colab éteint)* |
+| **Moyenne globale** | **100,0 %** | **100,0 %** d'éléments valides (8/8 essais réussis) | *À mesurer dès que Colab est allumé* |
 
-### Étape 7 — Prédire le texte et choisir entre nos 2 moteurs (Génération)
-
-- **Comment le modèle écrit** : il regarde les scores de tous les mots, garde les plus probables (par exemple `quiz` = 0,45, `flashcard` = 0,30...), choisit le mot suivant, l'ajoute à la phrase, et recommence mot par mot (voir `ml/qrya_gpt/generate.py`).
-- **Comment notre application l'utilise concrètement** (`POST /api/v1/generations`) :
-  1. Le backend choisit les meilleurs morceaux du cours (`Bm25Retriever` dans `backend/app/documents/retrieval.py`).
-  2. L'utilisateur choisit en haut de l'écran entre **deux moteurs branchés sur le même contrat** (`backend/app/ai/registry.py`) :
-     - **IA en ligne (`api`)** : appelle Google Gemini via Internet (`backend/app/ai/api_engine/engine.py`). Rapide, gère QCM, vrai/faux, questions ouvertes, flashcards et résumés.
-     - **Modèle QRYA (`custom`)** : appelle **le modèle entraîné par mon coéquipier** (`Qwen2.5-1.5B + QLoRA`), qui tourne sur GPU Google Colab et répond via le plugin `ml/quiz_qlora/plugin.py`. Gère QCM et flashcards.
-  3. **Contrôle qualité automatique** (`backend/app/ai/validation.py`, fonction `validate_result`) : avant d'afficher quoi que ce soit, le serveur vérifie que la réponse est bien dans les options, enlève les doublons et vérifie que les sources citées existent vraiment dans le cours.
-- **Ce que tu dis au prof** :
-  > *« L'application sépare complètement la plateforme des modèles : les deux moteurs reçoivent exactement les mêmes morceaux de cours et renvoient le même format. Avant de sauvegarder, `validate_result` vérifie qu'il n'y a ni doublon ni fausse source. »*
-
----
-
-### Étape 8 — Le résultat final pour l'étudiant
-
-- **Ce qui se passe** :
-  - L'étudiant reçoit son **Quiz**, ses **Flashcards** ou son **Résumé**.
-  - Pendant le quiz, les bonnes réponses restent cachées sur le serveur (`hide_answers=true`).
-  - Quand il valide, c'est **le serveur** qui corrige, calcule la note sur 100 et met à jour les graphiques de progression (`quiz_service.py` → `submit_attempt`).
-  - Il peut aussi exporter ses révisions en **CSV**, **Anki** ou **JSON** (`export_service.py`).
-- **Fichier à montrer** : `backend/app/services/quiz_service.py` (`grade_item` et `submit_attempt`).
-- **Ce que tu dis au prof** :
-  > *« La correction se fait côté serveur pour éviter la triche, la note met à jour automatiquement les statistiques de progression, et l'étudiant peut exporter son quiz vers Anki ou CSV. »*
-
----
-
-## Les 4 encadrés du bas de ton schéma (à résumer à la fin)
-
-1. **Architecture globale** :
-   - Interface web en **Next.js** (`frontend/`, port `3000`) → Serveur **Python FastAPI** (`backend/`, port `8080`) → Base de données (**SQLite** en local, prête pour **PostgreSQL** via Docker).
-   - *(Précision orale si le prof demande pourquoi le schéma dit Streamlit : on a finalement choisi Next.js pour avoir une vraie interface moderne et sécurisée avec cookies.)*
-2. **Technologies clés** : Python, PyTorch (Labs 1–3 + QLoRA), FastAPI, Next.js / TypeScript, SQLite / PostgreSQL.
-3. **Sécurité & Qualité** :
-   - Mots de passe hachés (Argon2), jeton de connexion protégé dans un cookie `httpOnly` (le navigateur ne le lit pas), chaque utilisateur ne voit que ses propres cours, et **405 tests automatisés** (381 backend + 24 ML).
-4. **Deux approches de modèle** :
-   - **API (Gemini)** : rapide et polyvalent (dépend d'Internet et d'une clé).
-   - **Modèle entraîné (Qwen2.5-1.5B QLoRA)** : entraîné sur notre tâche de quiz, connecté en direct via Colab, avec le même contrat de sortie que Gemini.
+**Pour obtenir les % réels du modèle QLoRA face à Gemini dès que tu allumes Colab (`allumer_le_guichet.ipynb`) :**
+```bash
+# 1. Mets l'URL trycloudflare.com dans .env (ligne QUIZ_API_URL=...)
+# 2. Lance le comparateur réel :
+cd ~/Documents/QRYA_Study
+./backend/.venv/Scripts/python.exe ml/scripts/compare_engines.py --count 2
+```

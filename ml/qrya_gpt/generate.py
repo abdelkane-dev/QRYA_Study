@@ -1,8 +1,8 @@
 """Génération de texte et décodage structuré vers le format des items.
 
 - `filter_logits` : température, top-k, top-p (noyau) appliqués aux logits du dernier jeton.
-- `generate_free` : génération libre jusqu'à <eos> (comme generate_text_simple du lab 3,
-  mais avec échantillonnage) ; le format n'est PAS garanti -> on mesure le taux de validité.
+- `generate_free` : génération libre jusqu'à <eos> (avec échantillonnage) ;
+  le format n'est PAS garanti -> on mesure le taux de validité.
 - `generate_constrained` : décodage guidé par la grammaire du type d'item (formats.GRAMMAR) :
   à chaque pas, les jetons interdits par la grammaire sont masqués (logit = -inf).
   Le TEXTE de chaque champ est entièrement choisi par le modèle ; seul l'ordre des
