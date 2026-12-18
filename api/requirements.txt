@@ -1,0 +1,9 @@
+transformers==5.25.1
+accelerate==1.16.0
+huggingface_hub
+fastapi
+uvicorn
+python-multipart
+pydantic
+requests
+torch

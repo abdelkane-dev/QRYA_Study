@@ -60,15 +60,26 @@ class GuichetQuiz:
         self.url = url.rstrip("/")
         self.entetes = {"X-API-Key": cle} if cle else {}
         self.delai = delai
+        self._own_client = client is None
         self.client = client or httpx.Client(timeout=30.0, follow_redirects=False)
         self._reserve: dict[tuple[str, str], list[dict]] = {}
         self._verrou = threading.Lock()
 
     def _demander(self, tache: str, texte: str) -> list[dict]:
         """Dépose le passage au guichet, attend le résultat (ticket), renvoie la liste brute."""
-        r = self.client.post(f"{self.url}/quiz/texte", headers=self.entetes,
-                             json={"texte": texte, "types": [tache], "questions_par_extrait": QUESTIONS_PAR_APPEL,
-                                   "extraits_max": 1, "titre": "QRYA"})
+        r = None
+        for essai in range(2):
+            try:
+                r = self.client.post(f"{self.url}/quiz/texte", headers=self.entetes,
+                                     json={"texte": texte, "types": [tache], "questions_par_extrait": QUESTIONS_PAR_APPEL,
+                                           "extraits_max": 1, "titre": "QRYA"})
+                break
+            except httpx.TransportError:
+                if not self._own_client or essai == 1:
+                    raise
+                self.client.close()
+                self.client = httpx.Client(timeout=30.0, follow_redirects=False)
+        assert r is not None
         r.raise_for_status()
         ticket = r.json()["id"]
         fin = time.monotonic() + self.delai

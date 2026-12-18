@@ -13,3 +13,4 @@ ml/checkpoints/**/*.pt
 ml/checkpoints/*.log
 *.db
 *.sqlite3
+api.zip

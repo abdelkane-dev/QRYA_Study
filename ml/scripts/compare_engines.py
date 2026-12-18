@@ -18,7 +18,7 @@ sys.path.insert(0, str(REPO / "backend"))
 
 from dotenv import load_dotenv  # noqa: E402
 
-from app.ai.registry import get_engine  # noqa: E402
+from app.ai.registry import get_engine, reset_registry  # noqa: E402
 from app.ai.validation import validate_result  # noqa: E402
 from app.contracts.generation import (  # noqa: E402
     ContextChunk,
@@ -52,8 +52,11 @@ def _make_sample_files(tmp_dir: Path) -> dict[str, Path]:
     page = doc.new_page()
     page.insert_textbox(pymupdf.Rect(50, 50, 540, 780), text, fontsize=11)
     doc.save(pdf_path)
+    png_path = tmp_dir / "cours.png"
+    page.get_pixmap(dpi=150).save(png_path)
     doc.close()
     files["pdf"] = pdf_path
+    files["png"] = png_path
 
     import docx
 
@@ -82,6 +85,7 @@ def _make_sample_files(tmp_dir: Path) -> dict[str, Path]:
 
 
 def _run_one(engine_name: str, chunks: list[ContextChunk], item_type: ItemType, count: int) -> dict:
+    reset_registry()
     engine = get_engine(engine_name)
     req = GenerationRequest(item_type=item_type, count=count, chunks=chunks)
     t0 = time.perf_counter()
@@ -99,6 +103,7 @@ def _run_one(engine_name: str, chunks: list[ContextChunk], item_type: ItemType, 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--count", type=int, default=2, help="nombre d'éléments demandés par test (défaut : 2)")
+    ap.add_argument("--engines", default="api,custom", help="moteurs à tester, séparés par des virgules")
     args = ap.parse_args()
 
     load_dotenv(REPO / ".env", override=False)
@@ -110,7 +115,11 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         files = _make_sample_files(Path(tmp))
         for ext, path in files.items():
-            proc = process_file(path, ext, f"bench-{ext}")
+            try:
+                proc = process_file(path, ext, f"bench-{ext}")
+            except Exception as exc:
+                print(f"- .{ext:<4} : 0.0 % extrait -> {exc}")
+                continue
             extracted_chunks[ext] = [
                 ContextChunk(
                     chunk_id=f"{ext}-{c.index}",
@@ -126,7 +135,7 @@ def main() -> int:
 
     print("\n=== 2. Génération réelle par moteur et par type de fichier ===")
     types = [ItemType.mcq, ItemType.flashcard]
-    engines = ["api", "custom"]
+    engines = [e.strip() for e in args.engines.split(",") if e.strip()]
     totals: dict[str, list[float]] = {e: [] for e in engines}
 
     for ext, chunks in extracted_chunks.items():
